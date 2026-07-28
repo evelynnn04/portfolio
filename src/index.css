@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-main: #05050A; /* Deeper black for dashboard look */
+  --color-bg-surface: rgba(255, 255, 255, 0.03); /* Glassy surface */
+  --color-accent-primary: #00D2FF;
+  --color-accent-secondary: #B829FF;
+  --color-accent-tertiary: #FF2A85;
+  --color-status-success: #00E676;
+  --color-status-warning: #FFC107;
+  --color-status-error: #FF3D00;
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #A0A0B0;
+  --color-border-color: rgba(255, 255, 255, 0.08);
+}
+
+:root {
+  --bg-main: #05050A;
+  --bg-surface: rgba(255, 255, 255, 0.03);
+  --accent-primary: #00D2FF;
+  --accent-secondary: #B829FF;
+  --accent-tertiary: #FF2A85;
+  --status-success: #00E676;
+  --status-warning: #FFC107;
+  --status-error: #FF3D00;
+  --text-primary: #FFFFFF;
+  --text-secondary: #A0A0B0;
+  --border-color: rgba(255, 255, 255, 0.08);
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Glassmorphism Utilities */
+.glass-card {
+  background: var(--bg-surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.glass-card:hover {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 0 20px rgba(184, 41, 255, 0.15), inset 0 0 10px rgba(0, 210, 255, 0.1);
+}
+
+/* Text Gradients */
+.text-gradient-neon {
+  background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Animations */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.05); }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 4s ease-in-out infinite;
+}

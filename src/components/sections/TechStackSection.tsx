@@ -1,21 +1,12 @@
 import { motion } from "framer-motion";
-
-const TechIcon = () => (
-  <svg
-    viewBox="-11.5 -10.23174 23 20.46348"
-    className="w-10 h-10 md:w-12 md:h-12 text-accent-primary drop-shadow-[0_0_8px_rgba(0,210,255,0.6)]"
-  >
-    <circle cx="0" cy="0" r="2.05" fill="currentColor"/>
-    <g stroke="currentColor" strokeWidth="1" fill="none">
-      <ellipse rx="11" ry="4.2"/>
-      <ellipse rx="11" ry="4.2" transform="rotate(60)"/>
-      <ellipse rx="11" ry="4.2" transform="rotate(120)"/>
-    </g>
-  </svg>
-);
+import { projects } from "../../data/projects";
+import { getTechIcon } from "../../utils/techIcons";
 
 export function TechStackSection() {
-  const icons = Array.from({ length: 18 });
+  // Extract all unique tech stack items across all projects
+  const uniqueTechStack = Array.from(
+    new Set(projects.flatMap((project) => project.techStack))
+  );
 
   return (
     <section className="flex flex-col items-center space-y-16 relative z-10">
@@ -36,18 +27,19 @@ export function TechStackSection() {
         viewport={{ once: true, margin: "-50px" }}
         transition={{ duration: 0.7 }}
       >
-        <div className="grid grid-cols-6 md:grid-cols-9 gap-6 md:gap-10 justify-items-center w-full">
-          {icons.map((_, index) => (
+        <div className="flex flex-wrap justify-center gap-8 md:gap-12 w-full">
+          {uniqueTechStack.map((tech, index) => (
             <motion.div
-              key={index}
+              key={tech}
               initial={{ opacity: 0, scale: 0.5 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.4, delay: index * 0.05 }}
-              whileHover={{ scale: 1.25, rotate: 180 }}
-              className="cursor-pointer group"
+              whileHover={{ scale: 1.1, y: -5 }}
+              className="flex flex-col items-center gap-3 text-text-secondary hover:text-white transition-all cursor-pointer group"
+              title={tech}
             >
-              <TechIcon />
+              {getTechIcon(tech)}
             </motion.div>
           ))}
         </div>

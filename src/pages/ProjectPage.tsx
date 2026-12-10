@@ -9,6 +9,7 @@ import "react-image-gallery/styles/image-gallery.css";
 import { projects } from "../data/projects";
 import { getTechIcon } from "../utils/techIcons";
 import { projectThemeVars } from "../utils/projectTheme";
+import { asset } from "../utils/asset";
 
 function SubHeading({ children }: { children: string }) {
   return <h2 className="display-title text-3xl md:text-4xl text-heading">{children}</h2>;
@@ -74,7 +75,7 @@ export function ProjectPage() {
         {project.photos && project.photos.length > 0 && (
           <div className="w-full">
             <ImageGallery
-              items={project.photos.map(photo => ({ original: photo, thumbnail: photo }))}
+              items={project.photos.map(photo => ({ original: asset(photo), thumbnail: asset(photo) }))}
               additionalClass="project-gallery"
               showPlayButton={false}
               showBullets={false}

@@ -1,4 +1,5 @@
 import { Database, Layout, Globe, Code2 } from "lucide-react";
+import { asset } from "./asset";
 import { ReactOriginal, TypescriptOriginal, NodejsOriginal, DockerOriginal, GitOriginal, VuejsOriginal, TailwindcssOriginal, Css3Original, ExpressOriginal, NextjsOriginal, MongodbOriginal, SqliteOriginal, LinuxOriginal, PythonOriginal, KubernetesOriginal, GithubOriginal, FastapiOriginal, PrometheusOriginal, GrafanaOriginal, ApachekafkaOriginal, ScikitlearnOriginal, JavaOriginal, GoOriginal, RubyOriginal, JavascriptOriginal, Html5Original, JupyterOriginal, NumpyOriginal, TensorflowOriginal, PandasOriginal, PostgresqlOriginal, CplusplusOriginal, MatplotlibOriginal, PhpOriginal, PytorchOriginal, OpencvOriginal, AzureOriginal, PrismaOriginal, NginxOriginal, GooglecloudOriginal, ThreejsOriginal, RailwayOriginal, DuckdbOriginal, FlutterOriginal, DartOriginal, Neo4jOriginal, GithubactionsOriginal, COriginal, CsharpOriginal, DotNetOriginal, ChromeOriginal, FlaskOriginal, GradleOriginal, OpenglOriginal, PrologOriginal } from 'devicons-react';
 
 /**
@@ -43,9 +44,9 @@ export const getTechIcon = (tech: string) => {
   const defaultClasses = "group-hover:scale-110 group-hover:drop-shadow-[0_0_15px_rgba(244,183,203,0.35)] transition-all duration-300";
 
   const local = LOCAL_ICONS.find((icon) => t.includes(icon.match));
-  if (local) return <img src={local.src} alt={local.alt} className={local.wide ? WIDE_ICON_CLASS : LOCAL_ICON_CLASS} />;
+  if (local) return <img src={asset(local.src)} alt={local.alt} className={local.wide ? WIDE_ICON_CLASS : LOCAL_ICON_CLASS} />;
 
-  if (t === 'mpi') return <img src="/icons/open-mpi.png" alt="Open MPI" className={LOCAL_ICON_CLASS} />;
+  if (t === 'mpi') return <img src={asset("/icons/open-mpi.png")} alt="Open MPI" className={LOCAL_ICON_CLASS} />;
   if (t === 'c') return <COriginal size="40" className={iconClasses} />;
   if (t === 'c#') return <CsharpOriginal size="40" className={iconClasses} />;
   if (t === '.net') return <DotNetOriginal size="40" className={iconClasses} />;

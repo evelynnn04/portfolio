@@ -5,6 +5,8 @@ import path from "path"
 
 // https://vite.dev/config/
 export default defineConfig({
+  // GitHub Pages serves the site from https://evelynnn04.github.io/porto-v2/
+  base: "/porto-v2/",
   plugins: [
     tailwindcss(),
     react()

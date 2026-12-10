@@ -5,7 +5,7 @@ import { ProjectPage } from "./pages/ProjectPage";
 
 function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <MainLayout>
         <Routes>
           <Route path="/" element={<HomePage />} />

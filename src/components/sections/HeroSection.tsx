@@ -2,6 +2,7 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ArrowRight } from "lucide-react";
+import { asset } from "../../utils/asset";
 
 export function HeroSection() {
   const container = useRef<HTMLElement>(null);
@@ -53,7 +54,7 @@ export function HeroSection() {
       {/* Portrait */}
       <div className="hero-image-container relative md:absolute md:left-0 md:bottom-0 md:w-[48%] h-[420px] md:h-full flex items-end justify-center md:justify-start md:pl-6">
         <img
-          src="/photo/photo-1.png"
+          src={asset("/photo/photo-1.png")}
           alt="Eve"
           className="relative z-0 h-full max-h-[640px] w-auto object-contain object-bottom [mask-image:linear-gradient(to_bottom,#000_80%,transparent_100%)]"
         />

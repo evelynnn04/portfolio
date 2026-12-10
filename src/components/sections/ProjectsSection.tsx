@@ -7,6 +7,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { projects, type Project } from "../../data/projects";
 import { SectionHeader } from "../ui/SectionHeader";
+import { asset } from "../../utils/asset";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -26,7 +27,7 @@ function ProjectCard({ project }: { project: Project }) {
         {project.logo ? (
           <div className="h-44 flex items-center justify-center">
             <img
-              src={project.logo}
+              src={asset(project.logo)}
               alt={`${project.name} logo`}
               className="max-h-28 max-w-[60%] object-contain transition-transform duration-700 group-hover:scale-105"
             />
@@ -35,7 +36,7 @@ function ProjectCard({ project }: { project: Project }) {
         <div className="h-44 rounded-[1.25rem] overflow-hidden relative bg-gradient-to-br from-mauve/20 to-rose/10">
           {project.photos && project.photos.length > 0 ? (
             <img
-              src={project.photos[0]}
+              src={asset(project.photos[0])}
               alt={project.name}
               className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
             />

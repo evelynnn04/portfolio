@@ -24,6 +24,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: "bara-wildfire-dashboard",
+    logo: "/projects/bara/logo.png",
     name: "Bara",
     photos: [
       "/projects/bara/bara_1.jpg",
@@ -149,9 +150,68 @@ export const projects: Project[] = [
     ]
   },
   {
+    id: "synthetio",
+    logo: "/projects/synthetio/logo.png",
+    name: "Synthetio",
+    photos: [],
+    category: "AI and Data",
+    description: "Synthetio is a biomedical question-answering chat app built on the Hetionet knowledge graph, for people who want simple, factual explanations of how symptoms, diseases, compounds and side effects connect. Users ask questions in English or Indonesian; the app recognises the intent and the medical entities in the question, turns them into a Neo4j graph query and answers in plain language. Built by a team of three.",
+    coreFeatures: [
+      "Chat interface for asking questions in natural language, in English or Indonesian",
+      "More than 10 question types: diseases from symptoms, symptoms of a disease, side effects of a compound, compounds that treat a disease, gene targets, anatomy and pharmacologic classes",
+      "Intent recognition and entity matching with sentence transformers and fuzzy matching",
+      "Answers from the Hetionet biomedical knowledge graph, queried in Neo4j"
+    ],
+    contributions: [
+      "Built the chat interface in Flet, including the app logo and theming",
+      "Extended the query logic router that maps questions to knowledge graph queries",
+      "Wrote the script that generates the entity dictionary used to match diseases, compounds, symptoms and genes",
+      "Wrote the README with setup and database instructions"
+    ],
+    techStack: ["Python", "Flet", "Neo4j", "Sentence Transformers", "RapidFuzz", "Docker"],
+    duration: "November 2025 - December 2025",
+    links: [
+      { title: "GitHub", url: "https://github.com/RunningPie/synthetio" }
+    ]
+  },
+  {
+    id: "claris",
+    logo: "/projects/claris/logo.png",
+    name: "CLARIS",
+    photos: [
+      "/projects/claris/claris_main.jpg",
+      "/projects/claris/claris_camera.jpg",
+      "/projects/claris/claris_sending.jpg",
+      "/projects/claris/claris_sent.jpg"
+    ],
+    category: "AI and Data",
+    description: "CLARIS (Clear and Live Automated Response for Inclusive Safety) is a Flutter mobile app that makes emergency services accessible to the deaf and hard-of-hearing community. Users pick the type of emergency and record their message in sign language; a sign language recognition model turns it into text, and the app sends it with their location to emergency services (112) as a text-to-speech message. Built by Team MED, a team of three, for Datathon 2025 by RISTEK UI.",
+    coreFeatures: [
+      "Emergency type selection (medical, fire, intruder) from an icon-based grid",
+      "Sign language video recording with the front camera, starting automatically",
+      "Sign language recognition from hand landmarks, exported as a TensorFlow Lite model for the phone",
+      "Automatic alert to emergency services (112) with the user's location and a text-to-speech message",
+      "Animated connecting, sending and sent screens to reassure the user, plus a profile and FAQ"
+    ],
+    contributions: [
+      "Built the app screens in Flutter: emergency selection, emergency sent, profile, FAQ and the navigation bar",
+      "Built the camera recording screen that records the sign language video",
+      "Styled the app, produced the final Android build and wrote the README"
+    ],
+    techStack: ["Flutter", "Dart", "Python", "TensorFlow", "MediaPipe"],
+    duration: "July 2025",
+    links: [
+      { title: "GitHub", url: "https://github.com/RunningPie/DATATHON-CLARIS" }
+    ]
+  },
+  {
     id: "flip-fluid-simulation",
     name: "FLIP Fluid Simulation on GPU",
-    photos: [],
+    photos: [
+      "/projects/flip-fluid-simulation/flip_1.jpg",
+      "/projects/flip-fluid-simulation/flip_2.jpg",
+      "/projects/flip-fluid-simulation/flip_3.jpg"
+    ],
     category: "Software Engineering",
     description: "A two-dimensional FLIP (Fluid-Implicit Particle) fluid simulation with an interactive OpenGL interface, built for a GPU programming course by a team of two. It ships a CPU version and a CUDA version that updates the rendered particles directly on the GPU through CUDA–OpenGL interop, with a validator that checks the GPU results against the CPU and a benchmark mode across grid resolutions.",
     coreFeatures: [
@@ -202,34 +262,13 @@ export const projects: Project[] = [
     ]
   },
   {
-    id: "synthetio",
-    logo: "/projects/synthetio/logo.png",
-    name: "Synthetio",
-    photos: [],
-    category: "AI and Data",
-    description: "Synthetio is a biomedical question-answering chat app built on the Hetionet knowledge graph, for people who want simple, factual explanations of how symptoms, diseases, compounds and side effects connect. Users ask questions in English or Indonesian; the app recognises the intent and the medical entities in the question, turns them into a Neo4j graph query and answers in plain language. Built by a team of three.",
-    coreFeatures: [
-      "Chat interface for asking questions in natural language, in English or Indonesian",
-      "More than 10 question types: diseases from symptoms, symptoms of a disease, side effects of a compound, compounds that treat a disease, gene targets, anatomy and pharmacologic classes",
-      "Intent recognition and entity matching with sentence transformers and fuzzy matching",
-      "Answers from the Hetionet biomedical knowledge graph, queried in Neo4j"
-    ],
-    contributions: [
-      "Built the chat interface in Flet, including the app logo and theming",
-      "Extended the query logic router that maps questions to knowledge graph queries",
-      "Wrote the script that generates the entity dictionary used to match diseases, compounds, symptoms and genes",
-      "Wrote the README with setup and database instructions"
-    ],
-    techStack: ["Python", "Flet", "Neo4j", "Sentence Transformers", "RapidFuzz", "Docker"],
-    duration: "November 2025 - December 2025",
-    links: [
-      { title: "GitHub", url: "https://github.com/RunningPie/synthetio" }
-    ]
-  },
-  {
     id: "javanese-asr",
     name: "Javanese Speech Recognition",
-    photos: [],
+    photos: [
+      "/projects/javanese-asr/asr_1.png",
+      "/projects/javanese-asr/asr_2.png",
+      "/projects/javanese-asr/asr_3.png"
+    ],
     category: "AI and Data",
     description: "Fine-tunes pretrained speech models (Whisper and Meta's MMS) for automatic speech recognition in Javanese, built by a team for a speech processing course. It covers loading a recorded Javanese speech dataset, training with mixed precision and gradient accumulation, measuring word error rate, and transcribing new audio.",
     coreFeatures: [
@@ -251,7 +290,11 @@ export const projects: Project[] = [
   {
     id: "tourist-review-nlp",
     name: "Tourist Review NLP Pipeline",
-    photos: [],
+    photos: [
+      "/projects/tourist-review-nlp/nlp_1.png",
+      "/projects/tourist-review-nlp/nlp_2.png",
+      "/projects/tourist-review-nlp/nlp_3.png"
+    ],
     category: "AI and Data",
     description: "An NLP pipeline for Indonesian tourist attraction reviews, built by a team for a natural language processing course. It translates reviews into English, runs aspect-based sentiment analysis (ABSA) to find what visitors talk about and how they feel about it, and summarises them, all from one interactive command-line app that lets users compare several models for each step.",
     coreFeatures: [
@@ -329,7 +372,14 @@ export const projects: Project[] = [
   {
     id: "cliva",
     name: "CLIVA",
-    photos: [],
+    photos: [
+      "/projects/cliva/cliva_1.png",
+      "/projects/cliva/cliva_2.png",
+      "/projects/cliva/cliva_3.png",
+      "/projects/cliva/cliva_4.png",
+      "/projects/cliva/cliva_5.png",
+      "/projects/cliva/cliva_6.png"
+    ],
     category: "Software Engineering",
     description: "CLIVA (Community-based Local Infrastructure Visualization and Analysis) is a GIS-based health planning web platform that helps regional health planners close gaps in access to healthcare in Indonesia. It maps areas with limited access, ranks districts by priority for new community health centres (Puskesmas), simulates the effect of building new ones, and includes an AI assistant for planning questions.",
     coreFeatures: [
@@ -351,39 +401,12 @@ export const projects: Project[] = [
     ]
   },
   {
-    id: "claris",
-    logo: "/projects/claris/logo.png",
-    name: "CLARIS",
-    photos: [
-      "/projects/claris/claris_main.jpg",
-      "/projects/claris/claris_camera.jpg",
-      "/projects/claris/claris_sending.jpg",
-      "/projects/claris/claris_sent.jpg"
-    ],
-    category: "AI and Data",
-    description: "CLARIS (Clear and Live Automated Response for Inclusive Safety) is a Flutter mobile app that makes emergency services accessible to the deaf and hard-of-hearing community. Users pick the type of emergency and record their message in sign language; a sign language recognition model turns it into text, and the app sends it with their location to emergency services (112) as a text-to-speech message. Built by Team MED, a team of three, for Datathon 2025 by RISTEK UI.",
-    coreFeatures: [
-      "Emergency type selection (medical, fire, intruder) from an icon-based grid",
-      "Sign language video recording with the front camera, starting automatically",
-      "Sign language recognition from hand landmarks, exported as a TensorFlow Lite model for the phone",
-      "Automatic alert to emergency services (112) with the user's location and a text-to-speech message",
-      "Animated connecting, sending and sent screens to reassure the user, plus a profile and FAQ"
-    ],
-    contributions: [
-      "Built the app screens in Flutter: emergency selection, emergency sent, profile, FAQ and the navigation bar",
-      "Built the camera recording screen that records the sign language video",
-      "Styled the app, produced the final Android build and wrote the README"
-    ],
-    techStack: ["Flutter", "Dart", "Python", "TensorFlow", "MediaPipe"],
-    duration: "July 2025",
-    links: [
-      { title: "GitHub", url: "https://github.com/RunningPie/DATATHON-CLARIS" }
-    ]
-  },
-  {
     id: "raft-kv-store",
     name: "Rafted: Raft Consensus Key-Value Store",
-    photos: [],
+    photos: [
+      "/projects/raft-kv-store/raft_1.png",
+      "/projects/raft-kv-store/raft_2.png"
+    ],
     category: "Software Engineering",
     description: "A fault-tolerant distributed key-value store built on the Raft consensus protocol, for the IF3130 Parallel and Distributed Systems course by a team of three. A cluster of nodes elects a leader, replicates every command to a majority before committing it, and keeps serving when nodes fail, with nodes that can join or leave while the cluster runs.",
     coreFeatures: [
@@ -551,7 +574,11 @@ export const projects: Project[] = [
   {
     id: "parallel-pathfinder-network",
     name: "Parallel Pathfinder Network",
-    photos: [],
+    photos: [
+      "/projects/parallel-pathfinder-network/pp_1.png",
+      "/projects/parallel-pathfinder-network/pp_2.png",
+      "/projects/parallel-pathfinder-network/pp_3.png"
+    ],
     category: "Software Engineering",
     description: "Builds a Pathfinder Network from a text and speeds it up with four kinds of parallel computing, for the IF3130 Parallel and Distributed Systems course by a team. The program extracts unique words, builds a co-occurrence graph from word distances, turns cosine similarity into a distance matrix, and runs Pathfinder Network Scaling, comparing serial and parallel run times.",
     coreFeatures: [
@@ -643,6 +670,12 @@ export const projects: Project[] = [
   {
     id: "linkinpurry",
     name: "LinkInPurry",
+    photos: [
+      "/projects/linkinpurry/lp_1.png",
+      "/projects/linkinpurry/lp_2.png",
+      "/projects/linkinpurry/lp_3.png",
+      "/projects/linkinpurry/lp_4.png"
+    ],
     category: "Software Engineering",
     description: "A web-based job search application built for the Web Development course. It covers job vacancy management and personalized job recommendations, with a PHP backend handling vacancies, recommendations and file attachments for job listings.",
     coreFeatures: [
@@ -715,7 +748,11 @@ export const projects: Project[] = [
   {
     id: "farming-card-game",
     name: "Farming Card Game",
-    photos: [],
+    photos: [
+      "/projects/farming-card-game/farm_1.png",
+      "/projects/farming-card-game/farm_2.png",
+      "/projects/farming-card-game/farm_3.png"
+    ],
     category: "Software Engineering",
     description: "A desktop farming card game in Java for the IF2210 Object-Oriented Programming course, by a team of five. Players manage a field of plants and animals with cards, trade in a shop, and can save and load games, with support for loading new save formats as plugins.",
     coreFeatures: [
@@ -764,7 +801,11 @@ export const projects: Project[] = [
   {
     id: "kelola-kerajaan",
     name: "Kelola Kerajaan",
-    photos: [],
+    photos: [
+      "/projects/kelola-kerajaan/kerajaan_1.png",
+      "/projects/kelola-kerajaan/kerajaan_2.png",
+      "/projects/kelola-kerajaan/kerajaan_3.png"
+    ],
     category: "Software Engineering",
     description: "A command-line kingdom management game in C++ for the IF2210 Object-Oriented Programming course, by a team of five. Players take the roles of mayor, farmer and rancher: they plant, raise animals, harvest, build, trade in a shop and pay taxes, using inheritance, polymorphism, generics, exceptions and the STL.",
     coreFeatures: [
@@ -812,6 +853,10 @@ export const projects: Project[] = [
   {
     id: "diamonds-greedy-bot",
     name: "Diamonds Game Bot",
+    photos: [
+      "/projects/diamonds-greedy-bot/diamonds_1.png",
+      "/projects/diamonds-greedy-bot/diamonds_2.png"
+    ],
     category: "Software Engineering",
     description: "A greedy-algorithm bot for the Diamonds game, where the objective is to collect as many diamonds as possible within a time limit. Built as a group of three for IF2211 Strategi Algoritma, running against the course game engine in Docker.",
     coreFeatures: [
@@ -852,7 +897,11 @@ export const projects: Project[] = [
   {
     id: "global-conquest-prolog",
     name: "Global Conquest: Battle of Supremacy",
-    photos: [],
+    photos: [
+      "/projects/global-conquest-prolog/conquest_1.png",
+      "/projects/global-conquest-prolog/conquest_2.png",
+      "/projects/global-conquest-prolog/conquest_3.png"
+    ],
     category: "Software Engineering",
     description: "A turn-based territory conquest game written in Prolog for the IF2121 Computational Logic course, by a team of four. Players draft troops, move them between territories and attack neighbours until one player controls the map.",
     coreFeatures: [
@@ -875,7 +924,9 @@ export const projects: Project[] = [
   {
     id: "html-checker-pda",
     name: "HTML Checker with Pushdown Automata",
-    photos: [],
+    photos: [
+      "/projects/html-checker-pda/html-checker_1.png"
+    ],
     category: "Software Engineering",
     description: "Checks whether an HTML file is valid using a pushdown automaton, for the IF2124 Formal Language and Automata Theory course by a team of three. The HTML is broken into tags, attributes and values, which the automaton reads to decide whether the structure is valid.",
     coreFeatures: [
@@ -896,7 +947,11 @@ export const projects: Project[] = [
   {
     id: "burbir",
     name: "BurBir",
-    photos: [],
+    photos: [
+      "/projects/burbir/burbir_1.png",
+      "/projects/burbir/burbir_2.png",
+      "/projects/burbir/burbir_3.png"
+    ],
     category: "Software Engineering",
     description: "BurBir (Burung Biru) is a command-line social media app in C, like a small Twitter, built for the IF2110 Algorithms and Data Structures course by a team of five. Users post, reply in threads, add friends, save drafts and browse hashtags, all on data structures the team wrote themselves.",
     coreFeatures: [
@@ -944,7 +999,11 @@ export const projects: Project[] = [
   {
     id: "matrix-calculator",
     name: "Linear Algebra Calculator",
-    photos: [],
+    photos: [
+      "/projects/matrix-calculator/matrix_1.png",
+      "/projects/matrix-calculator/matrix_2.png",
+      "/projects/matrix-calculator/matrix_3.png"
+    ],
     category: "Software Engineering",
     description: "A Java command-line calculator for linear algebra, for the IF2123 Linear Algebra and Geometry course by a team of three. It solves systems of linear equations, computes determinants and inverses, and estimates values with polynomial interpolation, bicubic spline interpolation and multiple linear regression.",
     coreFeatures: [

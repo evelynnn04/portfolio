@@ -81,9 +81,6 @@ export function TechStackSection() {
     >
       <div className="tech-title flex flex-col items-center text-center gap-6">
         <SectionHeader title="Tools of" italic="the trade." singleLine />
-        <p className="text-sm leading-relaxed text-text-secondary">
-          Languages, frameworks and platforms I've used across my projects and work.
-        </p>
       </div>
 
       <div className="flex flex-col gap-8 w-full">

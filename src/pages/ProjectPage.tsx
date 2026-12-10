@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { useParams, Link } from "react-router-dom";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -8,6 +8,7 @@ import ImageGallery from "react-image-gallery";
 import "react-image-gallery/styles/image-gallery.css";
 import { projects } from "../data/projects";
 import { getTechIcon } from "../utils/techIcons";
+import { projectThemeVars } from "../utils/projectTheme";
 
 function SubHeading({ children }: { children: string }) {
   return <h2 className="display-title text-3xl md:text-4xl text-heading">{children}</h2>;
@@ -17,6 +18,17 @@ export function ProjectPage() {
   const { id } = useParams<{ id: string }>();
   const project = projects.find(p => p.id === id);
   const container = useRef<HTMLDivElement>(null);
+
+  // Re-color the whole site with a palette taken from this project's image while the page is open.
+  useLayoutEffect(() => {
+    const vars = id ? projectThemeVars(id) : null;
+    if (!vars) return;
+    const root = document.documentElement.style;
+    for (const [name, value] of Object.entries(vars)) root.setProperty(name, value);
+    return () => {
+      for (const name of Object.keys(vars)) root.removeProperty(name);
+    };
+  }, [id]);
 
   useGSAP(() => {
     if (!container.current) return;
@@ -54,8 +66,6 @@ export function ProjectPage() {
 
         <div className="flex flex-col gap-5">
           <div className="eyebrow text-text-secondary">
-            <span>{project.category}</span>
-            <span className="eyebrow-line" />
             <span>{project.duration}</span>
           </div>
           <h1 className="display-title text-5xl md:text-7xl text-heading max-w-4xl">{project.name}</h1>

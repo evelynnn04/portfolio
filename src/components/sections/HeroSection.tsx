@@ -37,7 +37,7 @@ export function HeroSection() {
         </h1>
 
         <p className="hero-text max-w-md text-sm md:text-base leading-relaxed text-heading/75">
-          Fast-track Master's student in Informatics Engineering at Bandung Institute of Technology with a strong interest in artificial intelligence and data-driven technologies, complemented by hands-on experience in full-stack web development.
+          Master's student in Informatics Engineering at Bandung Institute of Technology with a strong interest in artificial intelligence and data-driven technologies, complemented by hands-on experience in full-stack web development.
         </p>
 
         <div className="hero-text flex flex-wrap items-center gap-6 md:gap-8">
@@ -46,9 +46,6 @@ export function HeroSection() {
             <span className="btn-circle">
               <ArrowRight size={16} />
             </span>
-          </a>
-          <a href="#experience" className="btn-ghost">
-            My Experience
           </a>
         </div>
       </div>

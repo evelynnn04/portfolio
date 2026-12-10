@@ -41,11 +41,9 @@ export const projects: Project[] = [
       "Email alerts on anomalies and hourly data updates as a Cloud Run job"
     ],
     contributions: [
-      "Built the first version of the dashboard, then the map: fire cells drawn as squares clipped to the coastline, place names and the area outline",
-      "Added the timeline bar that steps through and animates the map over time, and breadcrumb and month navigation in the calendar",
-      "Built the raw detections CSV download, streaming periods longer than a year in bounded memory",
-      "Added the landing page and moved the dashboard to its own route",
-      "Containerised the API and dashboard and served them from one Google Cloud Run service"
+      "Built the dashboard, interactive fire map and timeline animation",
+      "Added CSV export and the landing page",
+      "Deployed the app on Google Cloud Run"
     ],
     techStack: ["TypeScript", "MapLibre GL JS", "Three.js", "Python", "FastAPI", "DuckDB", "Docker", "Google Cloud"],
     duration: "November 2026",
@@ -75,9 +73,9 @@ export const projects: Project[] = [
       "Microservices backend on Kubernetes (K3s): a Node.js service for dashboard operations and FastAPI services powering the core AI pipeline"
     ],
     contributions: [
-      "Developed a responsive frontend using React and TypeScript, featuring a real-time user chat interface and administrative dashboard with WebSocket-based communication",
-      "Developed a microservices-based backend deployed on Kubernetes (K3s), integrating a Node.js service for dashboard operations with FastAPI services powering the core AI pipeline",
-      "Built the AI pipeline's intent parser and LLM integration, starting with Qwen 2.5 on Ollama and later moving to OpenRouter"
+      "Built the React chat and admin dashboard with WebSockets",
+      "Built microservices on Kubernetes (K3s) with Node.js and FastAPI",
+      "Built the LLM intent parser"
     ],
     techStack: ["React", "TypeScript", "Node.js", "Express", "SQLite", "Python", "FastAPI", "ChromaDB", "Groq", "WebSocket", "K3s"],
     duration: "August 2026",
@@ -104,12 +102,9 @@ export const projects: Project[] = [
       "CI/CD, monitoring with Prometheus and Grafana, and deployment on Railway and Google Cloud"
     ],
     contributions: [
-      "Built the web frontend in TypeScript and MapLibre GL JS: bilingual interface, three route options, pollution legend and heatmap, map-app-style navigation and the Jakarta boundary mask",
-      "Developed the MORL training environment and trained the scalarized MORL route model",
-      "Set up the NGINX API gateway with rate limiting, private networking between services, and the build and runtime configuration for the backend, data worker and gateway",
-      "Built the CI/CD pipeline (build, test, regression and deploy gate), automatic deployment to Google Cloud, and monitoring with Prometheus, Alertmanager and Grafana",
-      "Added model registry jobs that register models through MLflow, plus structured logging, correlation IDs and health checks",
-      "Revised the research paper and built its slide deck"
+      "Built the map frontend with MapLibre GL JS",
+      "Trained the multi-objective RL route model",
+      "Set up the API gateway, CI/CD, MLflow and monitoring"
     ],
     techStack: ["TypeScript", "MapLibre GL JS", "Python", "FastAPI", "PostgreSQL", "PostGIS", "PyTorch", "XGBoost", "MLflow", "NGINX", "Docker", "GitHub Actions", "Prometheus", "Grafana", "Google Cloud", "Railway"],
     duration: "September 2026 - December 2026",
@@ -137,11 +132,9 @@ export const projects: Project[] = [
       "Popup switch and keyboard shortcut, settings page, per-site skipping and a hold-key mode"
     ],
     contributions: [
-      "Built the extension solo, from hover detection and highlighting to the tooltip",
-      "Integrated Chrome's on-device Translator and Language Detector, plus an optional Claude engine that translates words in their sentence",
-      "Added English meanings, a settings page, site skipping and a hold-key mode",
-      "Hardened hovering for iframes, dialogs, dark pages, scrolling and tabs left open across updates",
-      "Wrote end-to-end tests and prepared the Chrome Web Store release material and design"
+      "Built the whole extension solo",
+      "Added on-device and Claude translation, plus word meanings",
+      "Wrote tests and prepared the Chrome Web Store release"
     ],
     techStack: ["TypeScript", "HTML", "CSS", "Chrome Extensions", "Claude API"],
     duration: "December 2026",
@@ -163,10 +156,8 @@ export const projects: Project[] = [
       "Answers from the Hetionet biomedical knowledge graph, queried in Neo4j"
     ],
     contributions: [
-      "Built the chat interface in Flet, including the app logo and theming",
-      "Extended the query logic router that maps questions to knowledge graph queries",
-      "Wrote the script that generates the entity dictionary used to match diseases, compounds, symptoms and genes",
-      "Wrote the README with setup and database instructions"
+      "Built the chat interface in Flet",
+      "Extended the knowledge graph query router and entity dictionary"
     ],
     techStack: ["Python", "Flet", "Neo4j", "Sentence Transformers", "RapidFuzz", "Docker"],
     duration: "November 2025 - December 2025",
@@ -194,9 +185,8 @@ export const projects: Project[] = [
       "Animated connecting, sending and sent screens to reassure the user, plus a profile and FAQ"
     ],
     contributions: [
-      "Built the app screens in Flutter: emergency selection, emergency sent, profile, FAQ and the navigation bar",
-      "Built the camera recording screen that records the sign language video",
-      "Styled the app, produced the final Android build and wrote the README"
+      "Built the app screens and sign language camera in Flutter",
+      "Styled the app and produced the Android build"
     ],
     techStack: ["Flutter", "Dart", "Python", "TensorFlow", "MediaPipe"],
     duration: "July 2025",
@@ -222,10 +212,9 @@ export const projects: Project[] = [
       "Benchmark mode that averages steady-state frames at several resolutions"
     ],
     contributions: [
-      "Wrote the initial CPU FLIP simulation and its OpenGL interface",
-      "Built the CUDA version of the simulation with CUDA–OpenGL interop",
-      "Added the GPU-versus-CPU numerical validator and shared simulation configuration",
-      "Optimised the CUDA kernels and recorded benchmark results"
+      "Wrote the CPU simulation and OpenGL interface",
+      "Built and optimised the CUDA version",
+      "Added GPU-vs-CPU validation and benchmarks"
     ],
     techStack: ["C++", "CUDA", "OpenGL"],
     duration: "May 2026 - June 2026",
@@ -249,11 +238,9 @@ export const projects: Project[] = [
       "Comprehensive drift monitoring and data validation (Great Expectations, Evidently AI)"
     ],
     contributions: [
-      "Built data validation with Great Expectations: production and training-data suites integrated into model training and serving",
-      "Set up the CI/CD pipeline, continuous testing and the continuous training cronjob",
-      "Added load testing, noise sensitivity and adversarial attack tests for the demand API",
-      "Implemented Kafka batch processing and drift monitoring with Evidently AI",
-      "Added explainability, security and responsible AI features, plus scripts for fresh start, rollout and data reset"
+      "Built data validation with Great Expectations",
+      "Set up CI/CD and continuous training",
+      "Added Kafka batch processing, drift monitoring and robustness tests"
     ],
     techStack: ["XGBoost", "Feast", "MLflow", "Python", "FastAPI", "Apache Kafka", "React", "Docker", "K3s", "GitHub Actions", "Great Expectations", "Evidently AI", "Grafana", "Prometheus"],
     duration: "April 2026 - May 2026",
@@ -278,8 +265,7 @@ export const projects: Project[] = [
       "Evaluation with word error rate (WER) and transcription of new audio"
     ],
     contributions: [
-      "Built the dataset manager that loads the audio, parses speaker metadata from file names and supports filtering",
-      "Wrote the README and the project requirements"
+      "Built the dataset loader with speaker metadata"
     ],
     techStack: ["Python", "PyTorch", "Hugging Face Transformers", "Librosa"],
     duration: "November 2025 - December 2025",
@@ -305,9 +291,8 @@ export const projects: Project[] = [
       "Interactive command-line app with animations that runs reviews through each step"
     ],
     contributions: [
-      "Built the ABSA module: labelled aspects and categories with Gemini, prepared the dataset, and trained and evaluated the BERT, DeBERTa, ELECTRA and TF-IDF models",
-      "Built the interactive command-line app that connects translation, ABSA and summarisation, with animations and an ABSA integration test",
-      "Updated the notebook that generates reference translations"
+      "Built and evaluated the aspect-based sentiment analysis models",
+      "Built the command-line app connecting the pipeline"
     ],
     techStack: ["Python", "PyTorch", "Hugging Face Transformers", "Scikit-learn", "Pandas", "Gemini"],
     duration: "November 2025",
@@ -334,9 +319,8 @@ export const projects: Project[] = [
       "Visualisations: confusion matrices, DTW alignment paths, MFCC spectrograms, distance distributions and threshold analysis"
     ],
     contributions: [
-      "Added Mahalanobis distance scoring to the recogniser",
-      "Built the visualisation suite and the main program that runs the evaluation and saves the charts",
-      "Documented the visualisations in the README"
+      "Added Mahalanobis distance scoring",
+      "Built the evaluation and visualisations"
     ],
     techStack: ["Python", "NumPy", "SciPy", "Librosa", "Scikit-learn", "Matplotlib", "Seaborn"],
     duration: "October 2025",
@@ -361,7 +345,7 @@ export const projects: Project[] = [
       "Round-robin tournament with multiprocessing and charts of win rates and speed"
     ],
     contributions: [
-      "Built the genetic algorithm bot and connected it to the game"
+      "Built the genetic algorithm bot"
     ],
     techStack: ["Python", "NumPy", "Pandas", "Matplotlib", "Seaborn"],
     duration: "September 2025 - October 2025",
@@ -390,8 +374,8 @@ export const projects: Project[] = [
       "AI chatbot for health planning, using Llama 3.1 through Groq"
     ],
     contributions: [
-      "Built the frontend landing page and about page",
-      "Built sign-in and sign-up, and the 401, 403, 404 and 500 error pages"
+      "Built the landing, about, sign-in and sign-up pages",
+      "Built the error pages"
     ],
     techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "FastAPI", "PostgreSQL", "PostGIS", "Docker", "Groq"],
     duration: "July 2025 - August 2025",
@@ -417,11 +401,9 @@ export const projects: Project[] = [
       "Client redirection to the current leader, with every node running in Docker"
     ],
     contributions: [
-      "Set up Docker and Docker Compose for the cluster and the client",
-      "Wrote the core node, log, server and shared types",
-      "Added membership changes (adding and deleting nodes) and returning the leader's address",
-      "Built the interactive client terminal and its connection command, plus error handling",
-      "Wrote the README"
+      "Wrote the core Raft node, log and server",
+      "Added membership changes and the client terminal",
+      "Set up Docker for the cluster"
     ],
     techStack: ["TypeScript", "Node.js", "Express", "Docker"],
     duration: "May 2025 - June 2025",
@@ -441,9 +423,9 @@ export const projects: Project[] = [
       "CSV export for data analysis"
     ],
     contributions: [
-      "Designed an ERD and relational database schema to manage academic assessment metrics",
-      "Developed role-based dashboards for lecturers and QA teams to manage curriculum and course evaluations using React and TypeScript",
-      "Developed a Golang backend with REST APIs to process curriculum and course evaluation data and support CSV export for data analysis"
+      "Designed the database schema",
+      "Built role-based dashboards in React",
+      "Built the Go REST API with CSV export"
     ],
     techStack: ["React", "TypeScript", "Go", "REST API"],
     duration: "March 2025 - June 2025",
@@ -467,9 +449,8 @@ export const projects: Project[] = [
       "ID3 decision tree learning"
     ],
     contributions: [
-      "Did the exploratory data analysis and preprocessing pipeline, including domain-knowledge handling of null values",
-      "Implemented and fixed the KNN, Naive Bayes and ID3 classifiers",
-      "Ran error analysis, produced the competition submission and wrote the report"
+      "Did the data analysis and preprocessing",
+      "Implemented KNN, Naive Bayes and ID3"
     ],
     techStack: ["Python", "Jupyter"],
     duration: "November 2024 - June 2025",
@@ -495,8 +476,8 @@ export const projects: Project[] = [
       "Weight extraction from Keras models to verify the from-scratch results"
     ],
     contributions: [
-      "Implemented the LSTM part: forward propagation from scratch, verified against Keras models",
-      "Trained and compared LSTM variants with different cell counts, layer counts and directions (unidirectional vs bidirectional)"
+      "Implemented LSTM forward propagation from scratch",
+      "Trained and compared LSTM variants"
     ],
     techStack: ["Python", "TensorFlow", "NumPy", "Scikit-learn", "Pandas", "Matplotlib", "Jupyter"],
     duration: "May 2025",
@@ -515,8 +496,7 @@ export const projects: Project[] = [
       "Refined together with data analysts based on project requirements"
     ],
     contributions: [
-      "Developed an image segmentation pipeline using Meta's Segment Anything Model (SAM) and OpenCV for mining field imagery",
-      "Collaborated with data analysts to refine the solution based on project requirements"
+      "Built the segmentation pipeline with SAM and OpenCV"
     ],
     techStack: ["Segment Anything (SAM)", "OpenCV"],
     duration: "April 2025"
@@ -534,7 +514,7 @@ export const projects: Project[] = [
       "Fine-tuned pretrained model for comparison, evaluated with confusion matrices"
     ],
     contributions: [
-      "Completed the notebook with my partner, from data analysis and preprocessing to training and comparing both models"
+      "Did the analysis, preprocessing and model training with my partner"
     ],
     techStack: ["Python", "TensorFlow", "Scikit-learn", "Pandas", "Matplotlib", "Seaborn"],
     duration: "April 2025",
@@ -560,10 +540,9 @@ export const projects: Project[] = [
       "Model visualisation and analysis tooling"
     ],
     contributions: [
-      "Built the basic neural network and data loading",
-      "Added ELU and Leaky ReLU activations, RMSNorm and regularisation",
-      "Implemented model save and load, a training progress bar and the visualisation integration",
-      "Fixed backpropagation and ran experiments on depth, width and learning rate"
+      "Built the core neural network",
+      "Added activations, normalisation and regularisation",
+      "Ran experiments on depth, width and learning rate"
     ],
     techStack: ["Python", "NumPy", "Scikit-learn", "Matplotlib", "Jupyter"],
     duration: "March 2025 - April 2025",
@@ -588,10 +567,8 @@ export const projects: Project[] = [
       "Parallel versions with OpenMP, Open MPI, AVX2 SIMD and CUDA, each compared with the serial version"
     ],
     contributions: [
-      "Built the AVX2 SIMD version",
-      "Built the CUDA version and optimised it",
-      "Fixed the MPI version, added test cases and measured the speedups",
-      "Wrote the README and documented the results"
+      "Built the AVX2 and CUDA versions",
+      "Fixed the MPI version and measured speedups"
     ],
     techStack: ["C++", "CUDA", "OpenMP", "MPI"],
     duration: "March 2025 - April 2025",
@@ -610,8 +587,8 @@ export const projects: Project[] = [
       "Technical report templates redesigned into OCR-friendly formats"
     ],
     contributions: [
-      "Developed an end-to-end OCR pipeline using Azure AI Document Intelligence to extract structured information from formatted technical reports",
-      "Redesigned technical report templates into OCR-friendly formats"
+      "Built the OCR pipeline with Azure AI Document Intelligence",
+      "Redesigned report templates for OCR"
     ],
     techStack: ["Azure AI Document Intelligence"],
     duration: "March 2025"
@@ -633,8 +610,7 @@ export const projects: Project[] = [
       "Client-server architecture with multiple clients"
     ],
     contributions: [
-      "Built the failure recovery component: transaction logging to file and periodic checkpoints",
-      "Wrote unit tests for the recovery process"
+      "Built failure recovery with logging and checkpoints"
     ],
     techStack: ["Python"],
     duration: "November 2024 - December 2024",
@@ -657,9 +633,8 @@ export const projects: Project[] = [
       "Video-player style app to replay the cube's state at each step"
     ],
     contributions: [
-      "Implemented steepest ascent hill climbing, hill climbing with sideways moves and random restart hill climbing, with the neighbour generator and objective function, in the team's working repository",
-      "Built the replay app in Flet: play and pause, playback speed, a step slider with values, and loading saved runs from JSON",
-      "Wrote the README"
+      "Implemented three hill climbing variants",
+      "Built the replay app in Flet"
     ],
     techStack: ["Python", "Flet", "NumPy", "Matplotlib", "Seaborn"],
     duration: "October 2024 - November 2024",
@@ -684,11 +659,9 @@ export const projects: Project[] = [
       "PHP backend for job vacancies, recommendations and file attachments"
     ],
     contributions: [
-      "Built the company-side pages: company home, create and edit job vacancy, vacancy detail and the applicants list",
-      "Developed the PHP vacancy controller, repository and views, using database transactions for creating and updating vacancies",
-      "Added file attachments and rich-text descriptions for job listings, plus company profile editing",
-      "Implemented frontend and backend validation, including only letting a company edit its own vacancies",
-      "Wrote the queries for personalized job recommendations on the home page"
+      "Built the company pages for job vacancies and applicants",
+      "Built the PHP vacancy backend with validation",
+      "Wrote the job recommendation queries"
     ],
     techStack: ["JavaScript", "HTML", "CSS", "PHP"],
     duration: "October 2024",
@@ -711,10 +684,8 @@ export const projects: Project[] = [
       "Shows the matched fingerprint, the match percentage and the search time"
     ],
     contributions: [
-      "Built image processing that turns fingerprint images into patterns for matching",
-      "Built the database layer: SQL queries and a converter from the provided SQL dump to SQLite",
-      "Added RSA encryption for personal data",
-      "Showed the match percentage, results and execution time, and styled the app"
+      "Built fingerprint image processing",
+      "Built the SQLite database layer with RSA encryption"
     ],
     techStack: ["C#", ".NET", "SQLite"],
     duration: "May 2024 - June 2024",
@@ -737,7 +708,7 @@ export const projects: Project[] = [
       "Desktop GUI built with Java Swing"
     ],
     contributions: [
-      "Built the whole project solo: UCS, Greedy Best First Search and A* solvers, the Java Swing GUI and the tests"
+      "Built the whole project solo: UCS, Greedy Best First Search and A*, with a GUI"
     ],
     techStack: ["Java"],
     duration: "May 2024",
@@ -762,10 +733,8 @@ export const projects: Project[] = [
       "Background music with volume control"
     ],
     contributions: [
-      "Built the Swing interface: main frame, page switching and the field layout",
-      "Built the cards, the shop with buying, and the load, save and plugin pages",
-      "Added background music with volume control and alerts, and styled the app",
-      "Integrated the interface with the game logic"
+      "Built the Swing interface, cards and shop",
+      "Built the save, load and plugin pages"
     ],
     techStack: ["Java", "Swing", "Gradle"],
     duration: "May 2024",
@@ -788,9 +757,8 @@ export const projects: Project[] = [
       "Go backend with a web frontend"
     ],
     contributions: [
-      "Built the web frontend in HTML and CSS, including the graph visualisation of the result path",
-      "Added Wikipedia title autocomplete and input validation, such as requiring different start and target articles",
-      "Connected the frontend to the Go backend and displayed the result and search runtime"
+      "Built the web frontend with the result graph",
+      "Connected it to the Go backend"
     ],
     techStack: ["Go", "JavaScript", "Node.js"],
     duration: "April 2024",
@@ -815,9 +783,7 @@ export const projects: Project[] = [
       "Saving and loading the game state"
     ],
     contributions: [
-      "Built the mayor role: collecting taxes, building from recipes and adding players with unique names",
-      "Built the shop: buying and selling, with validation of quantities and input",
-      "Added recipes to the game engine and fixed shop and building bugs"
+      "Built the mayor role and the shop"
     ],
     techStack: ["C++"],
     duration: "March 2024 - April 2024",
@@ -840,9 +806,8 @@ export const projects: Project[] = [
       "Comparison between the two approaches"
     ],
     contributions: [
-      "Implemented the brute force Bezier algorithm and input handling",
-      "Built and refined the GUI",
-      "Wrote the project report"
+      "Implemented the brute force algorithm",
+      "Built the GUI"
     ],
     techStack: ["Python"],
     duration: "March 2024",
@@ -864,7 +829,7 @@ export const projects: Project[] = [
       "Runs on the provided Node.js game engine with a Dockerised database"
     ],
     contributions: [
-      "Cleaned up the bot code and wrote the project report"
+      "Cleaned up the bot code and wrote the report"
     ],
     techStack: ["Python", "Docker", "Node.js"],
     duration: "February 2024 - March 2024",
@@ -886,7 +851,7 @@ export const projects: Project[] = [
       "Desktop GUI built with Flet"
     ],
     contributions: [
-      "Built the whole project solo: the brute force solver, the three input modes and the Flet GUI"
+      "Built the whole project solo: the brute force solver and the Flet GUI"
     ],
     techStack: ["Python"],
     duration: "February 2024",
@@ -911,9 +876,8 @@ export const projects: Project[] = [
       "Player and territory details, plus cheat commands"
     ],
     contributions: [
-      "Wrote the rule and fact files for the game",
-      "Built player and territory details, drafting, moving and reinforcements",
-      "Wrote the README and the report"
+      "Wrote the game rules and facts",
+      "Built drafting, moving and reinforcements"
     ],
     techStack: ["Prolog"],
     duration: "November 2023",
@@ -935,8 +899,7 @@ export const projects: Project[] = [
       "Validity check of the whole HTML structure"
     ],
     contributions: [
-      "Built the HTML parser that feeds the automaton, including lowercasing and tag counting",
-      "Removed epsilon transitions and wrote the README"
+      "Built the HTML parser for the automaton"
     ],
     techStack: ["Python"],
     duration: "November 2023",
@@ -986,9 +949,8 @@ export const projects: Project[] = [
       "Export results to PDF"
     ],
     contributions: [
-      "Built the website: home, about, concept and how-to pages",
-      "Built image and dataset upload, the colour or texture toggle and paginated results",
-      "Built the result page and PDF export"
+      "Built the website, uploads and paginated results",
+      "Built the PDF export"
     ],
     techStack: ["Python", "Flask", "OpenCV", "NumPy", "HTML", "CSS", "JavaScript"],
     duration: "October 2023 - November 2023",
@@ -1013,8 +975,8 @@ export const projects: Project[] = [
       "Polynomial and bicubic spline interpolation, and multiple linear regression"
     ],
     contributions: [
-      "Implemented Cramer's rule, determinants and multiple linear regression, with their input and output",
-      "Built the menu selector, added test cases and wrote the README"
+      "Implemented Cramer's rule, determinants and regression",
+      "Built the menu"
     ],
     techStack: ["Java"],
     duration: "September 2023 - October 2023",

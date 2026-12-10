@@ -2,27 +2,15 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { BrainCircuit, MessagesSquare, Layers } from "lucide-react";
+import { MessagesSquare, ScanEye, LayoutTemplate } from "lucide-react";
 import { SectionHeader } from "../ui/SectionHeader";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const passions = [
-  {
-    title: "Machine Learning",
-    icon: BrainCircuit,
-    points: ["Model training", "Evaluation", "MLOps"],
-  },
-  {
-    title: "Natural Language Processing",
-    icon: MessagesSquare,
-    points: ["LLMs & RAG", "Text classification", "Information retrieval"],
-  },
-  {
-    title: "Fullstack",
-    icon: Layers,
-    points: ["React & TypeScript", "REST APIs", "Databases"],
-  },
+  { title: "Natural Language Processing", icon: MessagesSquare },
+  { title: "Computer Vision", icon: ScanEye },
+  { title: "Fullstack & UI Engineering", icon: LayoutTemplate },
 ];
 
 export function PassionsSection() {
@@ -59,30 +47,20 @@ export function PassionsSection() {
           title="What I'm"
           italic="passionate about."
         />
-        <p className="max-w-xs text-sm leading-relaxed text-text-secondary">
-          From research-grade models to production-ready interfaces, these are the areas I enjoy building in the most.
-        </p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        {passions.map(({ title, icon: Icon, points }) => (
+        {passions.map(({ title, icon: Icon }) => (
           <div
             key={title}
-            className="passion-card glass-card-burgundy rounded-3xl p-6 flex flex-col gap-6 min-h-[240px] hover:-translate-y-1"
+            className="passion-card glass-card-burgundy rounded-3xl p-6 flex flex-col gap-6 min-h-[180px] hover:-translate-y-1"
           >
             <div className="flex items-center">
               <span className="w-12 h-12 rounded-2xl bg-rose text-burgundy flex items-center justify-center">
                 <Icon size={22} strokeWidth={1.5} />
               </span>
             </div>
-            <div className="flex flex-col gap-3 mt-auto">
-              <h3 className="text-[11px] font-bold tracking-[0.18em] uppercase text-heading">{title}</h3>
-              <ul className="text-xs leading-relaxed text-text-secondary space-y-0.5">
-                {points.map((point) => (
-                  <li key={point}>{point}</li>
-                ))}
-              </ul>
-            </div>
+            <h3 className="mt-auto text-[11px] font-bold tracking-[0.18em] uppercase text-heading leading-relaxed">{title}</h3>
           </div>
         ))}
       </div>

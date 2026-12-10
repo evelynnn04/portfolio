@@ -25,7 +25,7 @@ export const experiences: Experience[] = [
     role: "Junior Full-Stack Engineer",
     company: "Luca's App",
     employmentType: "Part time",
-    period: "Feb 2026 - Nov 2026",
+    period: "Feb 2026 - Present",
     highlights: [
       "Built ERP modules for sales, purchasing, inventory, and accounting (orders, invoices, returns, AR/AP aging, multi-currency, inventory valuation) with TanStack Start, React, TypeScript, Prisma, and PostgreSQL.",
       "Developed a POS terminal with receipt printing and multiple payment methods, and an engine that automatically posts POS settlements as accounting journal entries."

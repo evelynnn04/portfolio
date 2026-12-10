@@ -39,9 +39,6 @@ export function EducationSection() {
       {/* Mirrored version of the experience layout: title on the right, timeline on the left */}
       <div className="edu-title flex flex-col gap-6 self-start lg:order-2 lg:items-end lg:text-right">
         <SectionHeader title="Where I" italic="studied." />
-        <p className="max-w-xs text-sm leading-relaxed text-text-secondary">
-          Informatics Engineering at Bandung Institute of Technology.
-        </p>
       </div>
 
       <div className="relative lg:order-1">

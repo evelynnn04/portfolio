@@ -58,7 +58,7 @@ export function ContactSection() {
     <section
       id="contact"
       ref={container}
-      className="panel-pink w-full p-8 md:p-14 flex flex-col items-center gap-12 scroll-mt-6"
+      className="panel-pink w-full p-8 md:p-14 flex flex-col items-center gap-8 scroll-mt-6"
     >
       <div className="contact-title flex flex-col items-center text-center gap-6">
         <SectionHeader title="Let's work" italic="together." singleLine />
@@ -78,7 +78,7 @@ export function ContactSection() {
               {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               className="contact-card group glass-card rounded-3xl p-6 flex items-center gap-4 hover:-translate-y-1 transition-transform focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-deep"
             >
-              <span className="flex items-center justify-center w-12 h-12 rounded-2xl bg-burgundy shrink-0 text-[#FCE6EE]">
+              <span className="flex items-center justify-center w-12 h-12 rounded-2xl bg-[var(--btn-circle-light)] shrink-0 text-burgundy">
                 {contact.icon}
               </span>
               <span className="flex-1 min-w-0 flex flex-col gap-1">

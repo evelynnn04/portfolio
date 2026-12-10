@@ -182,9 +182,6 @@ export function ProjectsSection() {
     >
       <div className="projects-title flex flex-col items-center text-center gap-6">
         <SectionHeader title="Things I've" italic="built." singleLine />
-        <p className="text-sm leading-relaxed text-text-secondary">
-          A collection of projects across AI, data and software engineering, from coursework to competitions.
-        </p>
       </div>
 
       <div ref={gridWrap} id="project-grid" className="relative w-full">

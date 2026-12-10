@@ -3,6 +3,22 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { experiences } from "../../data/experiences";
+
+const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+
+/** "Sep 2024" -> sortable month number; "Present" sorts after every date. */
+function monthValue(text: string) {
+  const [month, year] = text.trim().toLowerCase().split(/\s+/);
+  if (month === "present") return Infinity;
+  return Number(year) * 12 + MONTHS.indexOf(month.slice(0, 3));
+}
+
+/** Newest end date first; roles ending at the same time: the later start first. */
+const sortedExperiences = [...experiences].sort((a, b) => {
+  const [aStart, aEnd = aStart] = a.period.split(" - ");
+  const [bStart, bEnd = bStart] = b.period.split(" - ");
+  return monthValue(bEnd) - monthValue(aEnd) || monthValue(bStart) - monthValue(aStart);
+});
 import { SectionHeader } from "../ui/SectionHeader";
 import { CollapsibleCard } from "../ui/CollapsibleCard";
 
@@ -39,9 +55,6 @@ export function ExperiencesSection() {
     >
       <div className="exp-title flex flex-col gap-6 self-start">
         <SectionHeader title="Where I've" italic="worked." />
-        <p className="max-w-xs text-sm leading-relaxed text-text-secondary">
-          Roles where I've shipped features, collaborated with teams and grown as an engineer.
-        </p>
       </div>
 
       <div className="relative">
@@ -49,7 +62,7 @@ export function ExperiencesSection() {
         <div className="hidden md:block absolute left-[7px] top-3 bottom-3 w-px bg-gradient-to-b from-rose-deep/40 via-rose-deep/15 to-transparent" />
 
         <div className="flex flex-col gap-5">
-          {experiences.map((exp) => (
+          {sortedExperiences.map((exp) => (
             <div key={exp.id} className="exp-card relative md:pl-12">
               {/* Timeline dot */}
               <span className="hidden md:block absolute left-0 top-8 w-[15px] h-[15px] rounded-full bg-bg-main border border-rose shadow-[0_0_0_4px_rgba(244,183,203,0.12)]" />

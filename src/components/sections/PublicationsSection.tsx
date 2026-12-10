@@ -39,9 +39,6 @@ export function PublicationsSection() {
     >
       <div className="publications-title flex flex-col items-center text-center gap-6">
         <SectionHeader title="Published" italic="research." singleLine />
-        <p className="text-sm leading-relaxed text-text-secondary">
-          Peer-reviewed papers from my research in AI and natural language processing.
-        </p>
       </div>
 
       <div className="flex flex-col gap-5 w-full max-w-4xl mx-auto">

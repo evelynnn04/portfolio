@@ -40,9 +40,6 @@ export function AwardsSection() {
     >
       <div className="awards-title flex flex-col gap-6 self-start">
         <SectionHeader title="Awards &" italic="recognition." />
-        <p className="max-w-xs text-sm leading-relaxed text-text-secondary">
-          Competitions where my teams and I were recognised.
-        </p>
       </div>
 
       <div className="relative">

@@ -11,7 +11,7 @@ gsap.registerPlugin(ScrollTrigger);
 const passions = [
   { title: "Natural Language Processing", icon: MessagesSquare },
   { title: "Computer Vision", icon: ScanEye },
-  { title: "Fullstack and UI/UX", icon: LayoutTemplate },
+  { title: "Full-Stack and UI/UX", icon: LayoutTemplate },
 ];
 
 export function PassionsSection() {

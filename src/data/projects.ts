@@ -31,9 +31,9 @@ export const projects: Project[] = [
       "/projects/bara/bara_2.webp"
     ],
     category: "AI and Data",
-    description: "Bara is a wildfire monitoring dashboard for Indonesia, built by a team for the NASA Space Apps Challenge 2026. It serves NASA FIRMS active fire data, harmonised across the MODIS and VIIRS satellite sensors, through a FastAPI and DuckDB backend, and presents it on an interactive map with historical analytics, a burning activity calendar, anomaly detection, likely fire causes and a fire outlook for every map cell.",
+    description: "Bara is a wildfire monitoring dashboard for Indonesia, built by a team for the NASA Space Apps Challenge 2026. It serves NASA FIRMS active fire data, harmonized across the MODIS and VIIRS satellite sensors, through a FastAPI and DuckDB backend, and presents it on an interactive map with historical analytics, a burning activity calendar, anomaly detection, likely fire causes and a fire outlook for every map cell.",
     coreFeatures: [
-      "NASA FIRMS fire record for Indonesia, harmonised across the MODIS and VIIRS sensors",
+      "NASA FIRMS fire record for Indonesia, harmonized across the MODIS and VIIRS sensors",
       "Interactive map with area and polygon selection and a timeline to step through and animate fire activity",
       "Historical analytics, a burning activity calendar and detection of unusual months",
       "Largest fire events with their likely cause from environmental context",
@@ -64,7 +64,7 @@ export const projects: Project[] = [
       "/projects/phonix/phonix_6.webp"
     ],
     category: "AI and Data",
-    description: "PHONIX is an AI-powered solution designed to address slow government response times by proactively extracting unstructured citizen complaints from social media platforms like X. Built for BRIN AiDeaNation 2026, it uses an integrated AI pipeline to automatically convert informal, emotional narratives and slang into structured, actionable reporting tickets. This project is a Retrieval-Augmented Generation (RAG) system that scrapes data, stores it in a vector database (ChromaDB), and provides an API and CLI for querying the information using an LLM via the Groq API.",
+    description: "PHONIX is an AI-powered solution designed to address slow government response times by proactively extracting unstructured citizen complaints from social media platforms like X. Built for BRIN AIDeaNation 2026, it uses an integrated AI pipeline to automatically convert informal, emotional narratives and slang into structured, actionable reporting tickets. This project is a Retrieval-Augmented Generation (RAG) system that scrapes data, stores it in a vector database (ChromaDB), and provides an API and CLI for querying the information using an LLM via the Groq API.",
     coreFeatures: [
       "Retrieval-Augmented Generation (RAG) architecture for intelligent querying",
       "Automated web scraping and data ingestion pipeline",
@@ -93,11 +93,11 @@ export const projects: Project[] = [
       "/projects/sippolusi/sippolusi_3.webp"
     ],
     category: "AI and Data",
-    description: "SIPPolusi (Sistem Informasi Pemandu Perjalanan dalam Polusi) is an end-to-end, pollution-exposure-aware routing system for people walking and cycling in Jakarta, built by a team of five for the IF5200 Applied Research Project in the Master of Informatics at ITB. It estimates PM2.5 and NO₂ for every road segment with spatial downscaling models, then suggests routes that balance travel time against pollution exposure in a web map app with turn-by-turn navigation.",
+    description: "SIPPolusi (Sistem Informasi Pemandu Perjalanan dalam Polusi) is an end-to-end, pollution-exposure-aware routing system for people walking and cycling in Jakarta, built by a team of five for the IF5200 Applied Research Project in ITB's Master of Informatics program. It estimates PM2.5 and NO₂ for every road segment with spatial downscaling models, then suggests routes that balance travel time against pollution exposure in a web map app with turn-by-turn navigation.",
     coreFeatures: [
       "Spatial downscaling of air pollution per road segment: IDW with an ST-GNN correction for PM2.5 and XGBoost with an IDW correction for NO₂",
       "Exposure-aware routing with fastest, balanced and cleanest options, using scalarized A* by default and a multi-objective reinforcement learning (MORL) route model as an alternative",
-      "Web map with a pollution heatmap, turn-by-turn navigation, a bilingual interface and mobile layout",
+      "Web map with a pollution heatmap, turn-by-turn navigation, a bilingual interface and a mobile layout",
       "Microservices: FastAPI Cache API, NGINX API gateway with rate limiting, data worker, MLflow model registry and PostgreSQL/PostGIS",
       "CI/CD, monitoring with Prometheus and Grafana, and deployment on Railway and Google Cloud"
     ],
@@ -148,7 +148,7 @@ export const projects: Project[] = [
     name: "Synthetio",
     photos: [],
     category: "AI and Data",
-    description: "Synthetio is a biomedical question-answering chat app built on the Hetionet knowledge graph, for people who want simple, factual explanations of how symptoms, diseases, compounds and side effects connect. Users ask questions in English or Indonesian; the app recognises the intent and the medical entities in the question, turns them into a Neo4j graph query and answers in plain language. Built by a team of three.",
+    description: "Synthetio is a biomedical question-answering chat app built on the Hetionet knowledge graph, for people who want simple, factual explanations of how symptoms, diseases, compounds and side effects connect. Users ask questions in English or Indonesian; the app recognizes the intent and the medical entities in the question, turns them into a Neo4j graph query and answers in plain language. Built by a team of three.",
     coreFeatures: [
       "Chat interface for asking questions in natural language, in English or Indonesian",
       "More than 10 question types: diseases from symptoms, symptoms of a disease, side effects of a compound, compounds that treat a disease, gene targets, anatomy and pharmacologic classes",
@@ -195,6 +195,35 @@ export const projects: Project[] = [
     ]
   },
   {
+    id: "glancely-pdf",
+    logo: "/projects/glancely-pdf/logo.webp",
+    name: "Glancely PDF",
+    photos: [
+      "/projects/glancely-pdf/glancely-pdf_1.webp",
+      "/projects/glancely-pdf/glancely-pdf_2.webp",
+      "/projects/glancely-pdf/glancely-pdf_3.webp"
+    ],
+    category: "Software Engineering",
+    description: "Glancely PDF is a Chrome extension for reading PDFs in another language: rest the mouse on any word and a small tooltip shows its translation, plus its meaning for English words. It is the PDF sibling of Glancely, which can't reach into Chrome's own PDF viewer, so it lays its own pdf.js reader over that viewer in the same tab. It translates with Chrome's built-in, on-device translator by default, or optionally with Claude, which reads the word in its sentence to pick the right meaning.",
+    coreFeatures: [
+      "Reader laid over any PDF opened in Chrome, keeping the tab and its address",
+      "Hover a word to see its translation and, for English words, its meanings",
+      "Chrome's on-device translator by default, or Claude with your own API key",
+      "Sentences read across PDF line breaks, so Claude gets the right context",
+      "Zoom, find, table of contents, rotation, saving a copy and reopening at the last page"
+    ],
+    contributions: [
+      "Built the whole extension solo",
+      "Laid a pdf.js reader over Chrome's PDF viewer",
+      "Wrote unit and end-to-end tests"
+    ],
+    techStack: ["TypeScript", "HTML", "CSS", "Chrome Extensions", "pdf.js", "Claude API", "Playwright"],
+    duration: "December 2026",
+    links: [
+      { title: "GitHub", url: "https://github.com/evelynnn04/glancelyPDF" }
+    ]
+  },
+  {
     id: "flip-fluid-simulation",
     name: "FLIP Fluid Simulation on GPU",
     photos: [
@@ -213,7 +242,7 @@ export const projects: Project[] = [
     ],
     contributions: [
       "Wrote the CPU simulation and OpenGL interface",
-      "Built and optimised the CUDA version",
+      "Built and optimized the CUDA version",
       "Added GPU-vs-CPU validation and benchmarks"
     ],
     techStack: ["C++", "CUDA", "OpenGL"],
@@ -231,7 +260,7 @@ export const projects: Project[] = [
     category: "AI and Data",
     description: "An end-to-end Machine Learning Operations (MLOps) pipeline for forecasting store-level demand using the Rossmann Store Sales dataset. This project transitions a machine learning model from a local training script into a production-ready, containerized microservice running on Kubernetes with feature stores, model registries, and monitoring.",
     coreFeatures: [
-      "End-to-End MLOps pipeline running entirely on Kubernetes (K3s)",
+      "End-to-end MLOps pipeline running entirely on Kubernetes (K3s)",
       "Feature store integration using Feast and PostgreSQL",
       "Continuous model training and registry management with MLflow",
       "Zero-downtime blue-green model serving via FastAPI",
@@ -282,12 +311,12 @@ export const projects: Project[] = [
       "/projects/tourist-review-nlp/nlp_3.webp"
     ],
     category: "AI and Data",
-    description: "An NLP pipeline for Indonesian tourist attraction reviews, built by a team for a natural language processing course. It translates reviews into English, runs aspect-based sentiment analysis (ABSA) to find what visitors talk about and how they feel about it, and summarises them, all from one interactive command-line app that lets users compare several models for each step.",
+    description: "An NLP pipeline for Indonesian tourist attraction reviews, built by a team for a natural language processing course. It translates reviews into English, runs aspect-based sentiment analysis (ABSA) to find what visitors talk about and how they feel about it, and summarizes them, all from one interactive command-line app that lets users compare several models for each step.",
     coreFeatures: [
       "Translation of Indonesian reviews into English, comparing Helsinki-NLP, NLLB, mBART and an LSTM model",
       "Aspect-based sentiment analysis in three steps: aspect extraction, aspect classification and sentiment per aspect",
       "ABSA models compared: fine-tuned BERT, DeBERTa-v3 and ELECTRA against a TF-IDF and logistic regression baseline",
-      "Summarisation with TextRank and fine-tuned BART",
+      "Summarization with TextRank and fine-tuned BART",
       "Interactive command-line app with animations that runs reviews through each step"
     ],
     contributions: [
@@ -310,17 +339,17 @@ export const projects: Project[] = [
       "/projects/dtw-speech-recognition/euclidean_accuracy_comparison.webp"
     ],
     category: "AI and Data",
-    description: "A simple speech recognition system that recognises the Indonesian vowels a, i, u, e and o using Dynamic Time Warping (DTW). It extracts 39-dimensional MFCC features from audio and builds generalised segmented templates by aligning training samples, then classifies new recordings by comparing them against those templates. Built by a team.",
+    description: "A simple speech recognition system that recognizes the Indonesian vowels a, i, u, e and o using Dynamic Time Warping (DTW). It extracts 39-dimensional MFCC features from audio and builds generalized segmented templates by aligning training samples, then classifies new recordings by comparing them against those templates. Built by a team.",
     coreFeatures: [
       "39-dimensional MFCC features: 13 coefficients plus their first and second derivatives",
-      "Generalised segmented templates built by aligning training samples into k segments",
+      "Generalized segmented templates built by aligning training samples into k segments",
       "Three ways to score a match: Euclidean DTW distance, Mahalanobis distance and Gaussian likelihood",
       "Closed-set recognition and open-set recognition that rejects unknown sounds with a threshold",
-      "Visualisations: confusion matrices, DTW alignment paths, MFCC spectrograms, distance distributions and threshold analysis"
+      "Visualizations: confusion matrices, DTW alignment paths, MFCC spectrograms, distance distributions and threshold analysis"
     ],
     contributions: [
       "Added Mahalanobis distance scoring",
-      "Built the evaluation and visualisations"
+      "Built the evaluation and visualizations"
     ],
     techStack: ["Python", "NumPy", "SciPy", "Librosa", "Scikit-learn", "Matplotlib", "Seaborn"],
     duration: "October 2025",
@@ -337,9 +366,9 @@ export const projects: Project[] = [
       "/projects/connect4-ai-bots/connect4_3.webp"
     ],
     category: "AI and Data",
-    description: "Implements and compares AI bots that play Connect 4, for the IF5150 Advanced Artificial Intelligence course. Alongside optimised Minimax and Expectimax bots, it adds a simulated annealing bot and a genetic algorithm bot, and runs a round-robin tournament to compare their win rates and speed.",
+    description: "Implements and compares AI bots that play Connect 4, for the IF5150 Advanced Artificial Intelligence course. Alongside optimized Minimax and Expectimax bots, it adds a simulated annealing bot and a genetic algorithm bot, and runs a round-robin tournament to compare their win rates and speed.",
     coreFeatures: [
-      "Optimised Minimax and Expectimax bots",
+      "Optimized Minimax and Expectimax bots",
       "Local search bot with simulated annealing and an evolutionary bot with a genetic algorithm",
       "Additional evaluation function to strengthen the bots",
       "Round-robin tournament with multiprocessing and charts of win rates and speed"
@@ -365,12 +394,12 @@ export const projects: Project[] = [
       "/projects/cliva/cliva_6.webp"
     ],
     category: "Software Engineering",
-    description: "CLIVA (Community-based Local Infrastructure Visualization and Analysis) is a GIS-based health planning web platform that helps regional health planners close gaps in access to healthcare in Indonesia. It maps areas with limited access, ranks districts by priority for new community health centres (Puskesmas), simulates the effect of building new ones, and includes an AI assistant for planning questions.",
+    description: "CLIVA (Community-based Local Infrastructure Visualization and Analysis) is a GIS-based health planning web platform that helps regional health planners close gaps in access to healthcare in Indonesia. It maps areas with limited access, ranks districts by priority for new community health centers (Puskesmas), simulates the effect of building new ones, and includes an AI assistant for planning questions.",
     coreFeatures: [
       "Heatmap of areas with limited access to healthcare",
-      "District priority scoring for new community health centres",
-      "What-if simulator for the impact of a new health centre",
-      "Data management for health centres and population",
+      "District priority scoring for new community health centers",
+      "What-if simulator for the impact of a new health center",
+      "Data management for health centers and population",
       "AI chatbot for health planning, using Llama 3.1 through Groq"
     ],
     contributions: [
@@ -394,7 +423,7 @@ export const projects: Project[] = [
     category: "Software Engineering",
     description: "A fault-tolerant distributed key-value store built on the Raft consensus protocol, for the IF3130 Parallel and Distributed Systems course by a team of three. A cluster of nodes elects a leader, replicates every command to a majority before committing it, and keeps serving when nodes fail, with nodes that can join or leave while the cluster runs.",
     coreFeatures: [
-      "Leader election with randomised timeouts and heartbeats",
+      "Leader election with randomized timeouts and heartbeats",
       "Log replication: a command is committed once a majority of nodes has it",
       "Membership changes: add and remove nodes while the cluster runs",
       "In-memory key-value store with set, get, delete, append and string length commands",
@@ -442,9 +471,9 @@ export const projects: Project[] = [
       "/projects/ml-algorithms-from-scratch/ml-algorithms-from-scratch_3.webp"
     ],
     category: "AI and Data",
-    description: "Machine learning algorithms written from scratch for IF3170 Artificial Intelligence at ITB: K-Nearest Neighbours, Naive Bayes and the ID3 decision tree, run and compared through Jupyter notebooks.",
+    description: "Machine learning algorithms written from scratch for IF3170 Artificial Intelligence at ITB: K-Nearest Neighbors, Naive Bayes and the ID3 decision tree, run and compared through Jupyter notebooks.",
     coreFeatures: [
-      "K-Nearest Neighbours classifier",
+      "K-Nearest Neighbors classifier",
       "Naive Bayes classifier",
       "ID3 decision tree learning"
     ],
@@ -468,7 +497,7 @@ export const projects: Project[] = [
       "/projects/tubes2-ml-cnn-rnn-lstm/tubes2-ml-cnn-rnn-lstm_4.webp"
     ],
     category: "AI and Data",
-    description: "A from-scratch implementation of Convolutional, Recurrent and Long Short-Term Memory neural networks for IF3270 Machine Learning at ITB, built as a group of three. Models are trained in Keras, then their weights are loaded into the hand-written forward-propagation implementation so predictions and F1-scores can be compared directly against Keras.",
+    description: "A from-scratch implementation of Convolutional, Recurrent and Long Short-Term Memory neural networks for IF3270 Machine Learning at ITB, built by a team of three. Models are trained in Keras, then their weights are loaded into the hand-written forward-propagation implementation so predictions and F1 scores can be compared directly against Keras.",
     coreFeatures: [
       "CNN for image classification and RNN/LSTM for text classification",
       "Forward and backward propagation implemented without a deep learning framework",
@@ -490,7 +519,7 @@ export const projects: Project[] = [
     name: "CNN Image Classification",
     photos: [],
     category: "AI and Data",
-    description: "An image classification practicum for the IF3270 Machine Learning course, done in a pair. It walks through exploratory data analysis, splitting, preprocessing in a pipeline, and modelling with convolutional neural networks: an AlexNet built from scratch compared with a fine-tuned pretrained model.",
+    description: "An image classification practicum for the IF3270 Machine Learning course, done with a partner. It walks through exploratory data analysis, splitting, preprocessing in a pipeline, and modeling with convolutional neural networks: an AlexNet built from scratch compared with a fine-tuned pretrained model.",
     coreFeatures: [
       "Exploratory data analysis of the image dataset",
       "Training and validation split and a preprocessing pipeline",
@@ -515,17 +544,17 @@ export const projects: Project[] = [
       "/projects/ffnn-from-scratch/ffnn-from-scratch_3.webp"
     ],
     category: "AI and Data",
-    description: "A flexible Feedforward Neural Network (FFNN) implemented from scratch for IF3270 Machine Learning. It supports multiple activation functions, loss functions and weight initialisation methods, includes an autodiff-based variant alongside the basic one, and ships with notebooks for training, visualisation and analysis.",
+    description: "A flexible Feedforward Neural Network (FFNN) implemented from scratch for IF3270 Machine Learning. It supports multiple activation functions, loss functions and weight initialization methods, includes an autodiff-based variant alongside the basic one, and ships with notebooks for training, visualization and analysis.",
     coreFeatures: [
       "Activations: Linear, ReLU, Sigmoid, tanh and Softmax",
       "Losses: MSE, Binary Cross-Entropy and Categorical Cross-Entropy",
-      "Zero, uniform and normal weight initialisation",
+      "Zero, uniform and normal weight initialization",
       "Gradient-descent training with an automatic differentiation implementation",
-      "Model visualisation and analysis tooling"
+      "Model visualization and analysis tooling"
     ],
     contributions: [
       "Built the core neural network",
-      "Added activations, normalisation and regularisation",
+      "Added activations, normalization and regularization",
       "Ran experiments on depth, width and learning rate"
     ],
     techStack: ["Python", "NumPy", "Scikit-learn", "Matplotlib", "Jupyter"],
@@ -568,7 +597,7 @@ export const projects: Project[] = [
       "/projects/postgreysiasql/postgreysiasql_2.webp"
     ],
     category: "Software Engineering",
-    description: "A mini database management system built for the IF3140 Database System mega project. It can read and update existing tables, and implements the main DBMS components: a query optimizer, storage manager, failure recovery, concurrency control and query processor. A server and one or more clients can run side by side to execute multiple transactions simultaneously.",
+    description: "A mini database management system built for the IF3140 Database Systems major project. It can read and update existing tables, and implements the main DBMS components: a query optimizer, storage manager, failure recovery, concurrency control and query processor. A server and one or more clients can run side by side to execute multiple transactions simultaneously.",
     coreFeatures: [
       "Query optimizer for improving query execution",
       "Storage manager for reading and modifying tables",
@@ -594,10 +623,10 @@ export const projects: Project[] = [
     category: "AI and Data",
     description: "Solves the 5x5x5 diagonal magic cube with local search algorithms for the IF3170 Artificial Intelligence course at ITB, by a team of five. The objective counts how many rows, columns and diagonals miss the magic number, and each step swaps two cells. A desktop app replays every run step by step like a video, so the algorithms can be compared visually.",
     coreFeatures: [
-      "Steepest ascent hill climbing, hill climbing with sideways moves, random restart and stochastic hill climbing",
+      "Steepest-ascent hill climbing, hill climbing with sideways moves, random restart and stochastic hill climbing",
       "Simulated annealing and a genetic algorithm",
       "Objective function plots for every run",
-      "Video-player style app to replay the cube's state at each step"
+      "Video-player-style app to replay the cube's state at each step"
     ],
     contributions: [
       "Implemented three hill climbing variants",
@@ -667,7 +696,7 @@ export const projects: Project[] = [
       "/projects/word-ladder-solver/word-ladder-solver_1.webp"
     ],
     category: "Software Engineering",
-    description: "A solver with a Java Swing GUI for the word ladder game, where a start word is transformed into an end word one letter at a time. Built for IF2211 Strategi Algoritma, it compares three search algorithms on the same puzzle.",
+    description: "A solver with a Java Swing GUI for the word ladder game, where a start word is transformed into an end word one letter at a time. Built for the IF2211 Algorithm Strategies course, it compares three search algorithms on the same puzzle.",
     coreFeatures: [
       "Uniform Cost Search (UCS)",
       "Greedy Best First Search",
@@ -717,7 +746,7 @@ export const projects: Project[] = [
       "/projects/wikirace-solver/wikirace-solver_2.webp"
     ],
     category: "Software Engineering",
-    description: "A web app that solves the WikiRace game by finding a path of links between two Wikipedia articles. The search backend is written in Go and exposed to a web frontend. Built as a group of three for IF2211 Strategi Algoritma.",
+    description: "A web app that solves the WikiRace game by finding a path of links between two Wikipedia articles. The search backend is written in Go and exposed to a web frontend. Built by a team of three for the IF2211 Algorithm Strategies course.",
     coreFeatures: [
       "Breadth-First Search (BFS) solver",
       "Iterative Deepening Search (IDS) solver",
@@ -766,7 +795,7 @@ export const projects: Project[] = [
       "/projects/bezier-curve-generator/bezier-curve-generator_2.webp"
     ],
     category: "Software Engineering",
-    description: "A Bezier curve generator that draws smooth curves from control points using two algorithms, so their results and running time can be compared: brute force using the general Bezier formula, and divide and conquer using repeated midpoint subdivision of control points. Built for IF2211 Strategi Algoritma with a partner.",
+    description: "A Bezier curve generator that draws smooth curves from control points using two algorithms, so their results and running time can be compared: brute force using the general Bezier formula, and divide and conquer using repeated midpoint subdivision of control points. Built with a partner for the IF2211 Algorithm Strategies course.",
     coreFeatures: [
       "Brute force algorithm using the general Bezier formula",
       "Divide and conquer algorithm using midpoint subdivision",
@@ -790,10 +819,10 @@ export const projects: Project[] = [
       "/projects/diamonds-greedy-bot/diamonds_2.webp"
     ],
     category: "Software Engineering",
-    description: "A greedy-algorithm bot for the Diamonds game, where the objective is to collect as many diamonds as possible within a time limit. Built as a group of three for IF2211 Strategi Algoritma, running against the course game engine in Docker.",
+    description: "A greedy-algorithm bot for the Diamonds game, where the objective is to collect as many diamonds as possible within a time limit. Built by a team of three for the IF2211 Algorithm Strategies course, running against the course game engine in Docker.",
     coreFeatures: [
       "Bot strategy based on a greedy algorithm",
-      "Runs on the provided Node.js game engine with a Dockerised database"
+      "Runs on the provided Node.js game engine with a Dockerized database"
     ],
     contributions: [
       "Cleaned up the bot code and wrote the report"
@@ -811,10 +840,10 @@ export const projects: Project[] = [
       "/projects/breach-protocol-solver/breach-protocol-solver_1.webp"
     ],
     category: "Software Engineering",
-    description: "A brute force solver for the Breach Protocol hacking minigame from Cyberpunk 2077. It finds the buffer with the largest total reward by moving alternately horizontally and vertically through the code matrix, starting from the top row. Input can come from a txt file, the command line, or manual entry in the GUI.",
+    description: "A brute force solver for the Breach Protocol hacking minigame from Cyberpunk 2077. It finds the buffer with the largest total reward by moving alternately horizontally and vertically through the code matrix, starting from the top row. Input can come from a text file, the command line or manual entry in the GUI.",
     coreFeatures: [
       "Brute force search for the highest-weight buffer",
-      "Input from txt file, CLI or GUI fields",
+      "Input from a text file, the command line or GUI fields",
       "Desktop GUI built with Flet"
     ],
     contributions: [
@@ -835,7 +864,7 @@ export const projects: Project[] = [
       "/projects/global-conquest-prolog/conquest_3.webp"
     ],
     category: "Software Engineering",
-    description: "A turn-based territory conquest game written in Prolog for the IF2121 Computational Logic course, by a team of four. Players draft troops, move them between territories and attack neighbours until one player controls the map.",
+    description: "A turn-based territory conquest game written in Prolog for the IF2121 Computational Logic course, by a team of four. Players draft troops, move them between territories and attack neighbors until one player controls the map.",
     coreFeatures: [
       "World map of territories and players",
       "Drafting, moving and attacking with troops",
@@ -888,7 +917,7 @@ export const projects: Project[] = [
       "Users, posts, threads and replies",
       "Friends and friend requests",
       "Drafts, hashtags and a recommended feed",
-      "Saving and loading data, on hand-written lists, trees, graphs and priority queues"
+      "Saving and loading data, built on hand-written lists, trees, graphs and priority queues"
     ],
     contributions: [
       "Wrote the project report"
@@ -908,9 +937,9 @@ export const projects: Project[] = [
       "/projects/reverse-image-search/cbir_3.webp"
     ],
     category: "Software Engineering",
-    description: "A reverse image search website built on vector algebra, for the IF2123 Linear Algebra and Geometry course by a team of three. Content-based image retrieval (CBIR) compares a query image with a dataset by colour or by texture and ranks the most similar images, which can be exported to PDF.",
+    description: "A reverse image search website built on vector algebra, for the IF2123 Linear Algebra and Geometry course by a team of three. Content-based image retrieval (CBIR) compares a query image with a dataset by color or by texture and ranks the most similar images, which can be exported to PDF.",
     coreFeatures: [
-      "Content-based image retrieval by colour",
+      "Content-based image retrieval by color",
       "Content-based image retrieval by texture",
       "Upload a query image and a dataset, with paginated results",
       "Export results to PDF"

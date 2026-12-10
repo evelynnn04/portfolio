@@ -31,11 +31,20 @@ def project_images(source: str):
             srcs = [logo.group(1)]
         else:
             srcs = re.findall(r'"([^"]+)"', photos.group(1)) if photos else []
-        paths = [ROOT / "public" / src.lstrip("/") for src in srcs]
-        paths = [path for path in paths if path.exists()]
+        paths = [original(src) for src in srcs]
+        paths = [path for path in paths if path]
         if paths:
             yield pid, paths
 
+
+
+def original(src):
+    """The original image in source-images/ behind a served path such as /projects/x/a.webp."""
+    stem = (ROOT / "source-images" / src.lstrip("/")).with_suffix("")
+    for ext in (".png", ".jpg", ".jpeg", ".PNG", ".JPG", ".JPEG"):
+        if stem.with_suffix(ext).exists():
+            return stem.with_suffix(ext)
+    return None
 
 def pixels(paths):
     for path in paths:

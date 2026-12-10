@@ -8,6 +8,7 @@ export const projectColors: Record<string, string> = {
   "glancely": "#537CA7",
   "synthetio": "#048DB7",
   "claris": "#FF4F6B",
+  "glancely-pdf": "#4370A5",
   "flip-fluid-simulation": "#0C07E2",
   "javanese-asr": "#378BC0",
   "tourist-review-nlp": "#F98727",

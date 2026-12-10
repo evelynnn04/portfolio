@@ -1,34 +1,94 @@
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+import { experiences } from "../../data/experiences";
+import { SectionHeader } from "../ui/SectionHeader";
+import { CollapsibleCard } from "../ui/CollapsibleCard";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export function ExperiencesSection() {
+  const container = useRef<HTMLElement>(null);
+
+  useGSAP(() => {
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: container.current,
+        start: "top 85%",
+        toggleActions: "play none none reverse"
+      }
+    });
+
+    tl.fromTo(".exp-title",
+      { opacity: 0, y: 30 },
+      { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }
+    )
+    .fromTo(".exp-card",
+      { opacity: 0, y: 30 },
+      { opacity: 1, y: 0, duration: 0.7, ease: "power2.out", stagger: 0.12 },
+      "-=0.3"
+    );
+  }, { scope: container });
+
   return (
-    <section className="flex flex-col items-center space-y-16 pb-24 relative z-10">
-      <motion.h2 
-        className="text-2xl md:text-3xl font-bold tracking-wide"
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.6 }}
-      >
-        Experiences
-      </motion.h2>
-      
-      {/* Placeholder for future experience entries */}
-      <motion.div
-        className="glass-card w-full h-48 md:h-64 rounded-3xl flex items-center justify-center text-text-secondary transition-all duration-300 group cursor-pointer"
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-50px" }}
-        transition={{ duration: 0.6, delay: 0.2 }}
-        whileHover={{ scale: 1.02 }}
-      >
-        <div className="text-center">
-          <p className="text-lg font-medium group-hover:text-text-primary transition-colors">
-            Experience details coming soon...
-          </p>
-          <div className="mt-4 w-12 h-1 bg-accent-secondary/50 mx-auto rounded-full group-hover:bg-accent-primary transition-colors duration-300 blur-[1px]" />
+    <section
+      id="experience"
+      ref={container}
+      className="panel-pink w-full p-8 md:p-14 grid grid-cols-1 lg:grid-cols-[0.8fr_2fr] gap-10 lg:gap-14 scroll-mt-6"
+    >
+      <div className="exp-title flex flex-col gap-6 self-start">
+        <SectionHeader title="Where I've" italic="worked." />
+        <p className="max-w-xs text-sm leading-relaxed text-text-secondary">
+          Roles where I've shipped features, collaborated with teams and grown as an engineer.
+        </p>
+      </div>
+
+      <div className="relative">
+        {/* Timeline rail */}
+        <div className="hidden md:block absolute left-[7px] top-3 bottom-3 w-px bg-gradient-to-b from-rose-deep/40 via-rose-deep/15 to-transparent" />
+
+        <div className="flex flex-col gap-5">
+          {experiences.map((exp) => (
+            <div key={exp.id} className="exp-card relative md:pl-12">
+              {/* Timeline dot */}
+              <span className="hidden md:block absolute left-0 top-8 w-[15px] h-[15px] rounded-full bg-bg-main border border-rose shadow-[0_0_0_4px_rgba(244,183,203,0.12)]" />
+
+              {/* All roles start collapsed. */}
+              <CollapsibleCard
+                header={
+                  <>
+                    <div className="flex flex-col md:flex-row md:items-baseline md:justify-between gap-2 md:gap-6">
+                      <h3 className="font-serif text-2xl leading-snug text-heading">{exp.role}</h3>
+                      <p className="text-[10px] font-semibold tracking-[0.22em] uppercase text-rose-deep whitespace-nowrap">
+                        {exp.period}
+                      </p>
+                    </div>
+
+                    <p className="mt-2 flex flex-wrap items-center gap-3 text-sm text-text-secondary">
+                      <span className="font-serif italic text-base text-heading/80">{exp.company}</span>
+                      {exp.employmentType && (
+                        <span className="text-[9px] font-semibold tracking-[0.2em] uppercase px-3 py-1 rounded-full border border-rose-deep/25 text-text-secondary">
+                          {exp.employmentType}
+                        </span>
+                      )}
+                    </p>
+                  </>
+                }
+              >
+                <ul className="space-y-2.5 text-text-secondary text-sm leading-relaxed">
+                  {exp.highlights.map((item, i) => (
+                    <li key={i} className="flex gap-3">
+                      <span className="mt-[8px] w-1.5 h-1.5 rounded-full bg-rose-deep/70 shrink-0" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </CollapsibleCard>
+            </div>
+          ))}
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }

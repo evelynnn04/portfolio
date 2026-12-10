@@ -1,73 +1,250 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg-main: #05050A; /* Deeper black for dashboard look */
-  --color-bg-surface: rgba(255, 255, 255, 0.03); /* Glassy surface */
-  --color-accent-primary: #00D2FF;
-  --color-accent-secondary: #B829FF;
-  --color-accent-tertiary: #FF2A85;
-  --color-status-success: #00E676;
-  --color-status-warning: #FFC107;
-  --color-status-error: #FF3D00;
-  --color-text-primary: #FFFFFF;
-  --color-text-secondary: #A0A0B0;
-  --color-border-color: rgba(255, 255, 255, 0.08);
+  /* Fonts */
+  --font-serif: "Bodoni Moda", "Didot", "Playfair Display", Georgia, serif;
+  --font-sans: "Manrope", "Jost", system-ui, sans-serif;
+
+  /* Palette: burgundy surfaces, light pink foreground */
+  --color-bg-main: #3E0A1B;      /* page background, deep burgundy */
+  --color-bg-deep: #2C0613;
+  --color-bg-surface: rgba(255, 255, 255, 0.06);
+  --color-burgundy: #5C1028;     /* burgundy fills (button circles, icon glyphs) */
+  --color-ink: #5C1028;
+  --color-heading: #FCE6EE;      /* headings: pale pink */
+  --color-on-heading: #5C1028;   /* text drawn on top of a pink fill */
+  --color-rose: #F7B8CD;         /* light pink accent */
+  --color-rose-deep: #F7B8CD;    /* accent text, italic headline lines */
+  --color-mauve: #C46A8A;
+  --color-mist: #FFF7FA;
+  --color-accent-primary: #F7B8CD;
+  --color-accent-secondary: #C46A8A;
+  --color-accent-tertiary: #F7B8CD;
+  --color-text-primary: #FCE6EE;
+  --color-text-secondary: #E6B3C5;
+  --color-border-color: rgba(255, 255, 255, 0.14);
 }
 
-:root {
-  --bg-main: #05050A;
-  --bg-surface: rgba(255, 255, 255, 0.03);
-  --accent-primary: #00D2FF;
-  --accent-secondary: #B829FF;
-  --accent-tertiary: #FF2A85;
-  --status-success: #00E676;
-  --status-warning: #FFC107;
-  --status-error: #FF3D00;
-  --text-primary: #FFFFFF;
-  --text-secondary: #A0A0B0;
-  --border-color: rgba(255, 255, 255, 0.08);
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background-color: var(--bg-main);
-  color: var(--text-primary);
-  font-family: 'Inter', system-ui, sans-serif;
+  background-color: var(--color-bg-main);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
   margin: 0;
   min-height: 100vh;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Glassmorphism Utilities */
+/* ---------- Panels (big rounded section frames): light pink ---------- */
+/* The panel re-maps the palette so text inside reads burgundy on pink. */
+.panel-pink {
+  --color-heading: #5C1028;
+  --color-on-heading: #FFFFFF;
+  --color-text-primary: #5C1028;
+  --color-text-secondary: #7E4A5C;
+  --color-rose: #F2A7C0;
+  --color-rose-deep: #8C1D40;
+  --color-mauve: #D98BA8;
+  position: relative;
+  overflow: hidden;
+  border-radius: 2rem;
+  color: var(--color-text-primary);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  background:
+    radial-gradient(ellipse 55% 70% at 85% 15%, rgba(255, 255, 255, 0.75), transparent 70%),
+    radial-gradient(ellipse 50% 60% at 5% 100%, rgba(242, 167, 192, 0.35), transparent 70%),
+    linear-gradient(135deg, #FFE6EF 0%, #FBD3E1 55%, #F8C6D8 100%);
+  box-shadow: 0 30px 70px -30px rgba(20, 2, 8, 0.7);
+}
+
+/* ---------- Small component boxes: light pink glass ---------- */
+/* Cards inherit the panel palette, so text inside reads burgundy. */
 .glass-card {
-  background: var(--bg-surface);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--border-color);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  color: var(--color-text-primary);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 240, 245, 0.55) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 14px 30px -16px rgba(92, 16, 40, 0.35);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
 }
 
 .glass-card:hover {
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow: 0 0 20px rgba(184, 41, 255, 0.15), inset 0 0 10px rgba(0, 210, 255, 0.1);
+  border-color: rgba(242, 167, 192, 0.9);
+  box-shadow: 0 22px 40px -18px rgba(92, 16, 40, 0.45);
 }
 
-/* Text Gradients */
+/* Burgundy variant (focus-area cards): flips the palette so text inside reads pink. */
+.glass-card-burgundy {
+  --color-heading: #FCE6EE;
+  --color-on-heading: #5C1028;
+  --color-text-primary: #FCE6EE;
+  --color-text-secondary: #E6B3C5;
+  --color-rose: #F7B8CD;
+  --color-rose-deep: #F7B8CD;
+  color: var(--color-text-primary);
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 0%, rgba(247, 184, 205, 0.14), transparent 70%),
+    linear-gradient(160deg, #7A1938 0%, #5A0F27 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 14px 30px -14px rgba(92, 16, 40, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.glass-card-burgundy:hover {
+  border-color: rgba(247, 184, 205, 0.5);
+  box-shadow: 0 22px 40px -16px rgba(92, 16, 40, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* ---------- Typography helpers ---------- */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.eyebrow-line {
+  width: 2.5rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.4;
+}
+
+/* Bodoni Moda draws hairline-thin strokes at large optical sizes; a low
+   optical size keeps its thin strokes sturdier everywhere the serif is used. */
+.font-serif,
+.display-title {
+  font-variation-settings: "opsz" 12;
+}
+
+.display-title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+}
+
+.display-title em {
+  font-style: italic;
+  color: var(--color-rose-deep);
+}
+
 .text-gradient-neon {
-  background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+  background: linear-gradient(120deg, var(--color-heading) 0%, var(--color-rose) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-/* Animations */
+/* ---------- Buttons ---------- */
+/* Default (on the burgundy page, e.g. nav): light pink pill with a burgundy arrow circle. */
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.375rem 0.375rem 0.375rem 1.5rem;
+  border-radius: 9999px;
+  background: linear-gradient(120deg, #FFE4EC 0%, #F4A9C3 100%);
+  color: var(--color-burgundy);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 10px 30px -10px rgba(247, 184, 205, 0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px -12px rgba(247, 184, 205, 0.55);
+}
+
+.btn-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9999px;
+  background: var(--color-burgundy);
+  color: #FFFFFF;
+  flex-shrink: 0;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.btn-circle-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--color-heading) 30%, transparent);
+  color: var(--color-heading);
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.group:hover .btn-circle-outline {
+  background: var(--color-heading);
+  border-color: var(--color-heading);
+  color: var(--color-on-heading);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-heading);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-heading) 35%, transparent);
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+.btn-ghost:hover {
+  color: var(--color-rose);
+  border-color: var(--color-rose);
+}
+
+/* On light pink panels: burgundy pill with a pink arrow circle. */
+.panel-pink .btn-pill {
+  background: linear-gradient(120deg, #7A1735 0%, #5C1028 100%);
+  color: #FCE6EE;
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 10px 26px -10px rgba(92, 16, 40, 0.55);
+}
+
+.panel-pink .btn-pill:hover {
+  box-shadow: 0 16px 32px -12px rgba(92, 16, 40, 0.65);
+}
+
+.panel-pink .btn-circle {
+  background: #F7B8CD;
+  color: #5C1028;
+}
+
+/* ---------- Animations ---------- */
 @keyframes float {
   0% { transform: translateY(0px); }
-  50% { transform: translateY(-15px); }
+  50% { transform: translateY(-10px); }
   100% { transform: translateY(0px); }
 }
 
 .animate-float {
-  animation: float 6s ease-in-out infinite;
+  animation: float 7s ease-in-out infinite;
 }
 
 @keyframes pulse-glow {
@@ -76,69 +253,159 @@ body {
 }
 
 .animate-pulse-glow {
-  animation: pulse-glow 4s ease-in-out infinite;
+  animation: pulse-glow 6s ease-in-out infinite;
 }
 
-/* Custom React Image Gallery Styles */
-.image-gallery-icon {
-  color: var(--text-secondary);
-  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.8));
-  transition: all 0.3s ease;
-}
-
-.image-gallery-icon:hover {
-  color: var(--accent-primary);
-  filter: drop-shadow(0 0 8px var(--accent-primary));
-}
-
-.image-gallery-bullet {
-  background: var(--text-secondary) !important;
-  border: 1px solid var(--bg-main) !important;
-  box-shadow: 0 0 5px rgba(0,0,0,0.5);
-  transition: all 0.3s ease !important;
-}
-
-.image-gallery-bullet:hover {
-  background: var(--accent-primary) !important;
-  border-color: var(--accent-primary) !important;
-}
-
-.image-gallery-bullet.active {
-  background: var(--accent-primary) !important;
-  border-color: var(--accent-primary) !important;
-  transform: scale(1.3);
-  box-shadow: 0 0 10px var(--accent-primary) !important;
-}
-
-.image-gallery-thumbnail.active,
-.image-gallery-thumbnail:hover {
-  border: 3px solid var(--accent-primary) !important;
-  border-radius: 8px;
-  box-shadow: 0 0 15px rgba(0, 210, 255, 0.3);
-}
-
-.image-gallery-thumbnail {
-  border: 3px solid transparent;
-  border-radius: 8px;
+/* ---------- React Image Gallery ---------- */
+/* Slide frame */
+.project-gallery .image-gallery-slide-wrapper {
+  border-radius: 1.75rem;
   overflow: hidden;
-  transition: all 0.3s ease;
+  transform: translateZ(0);
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 24px 60px -24px rgba(92, 16, 40, 0.35);
 }
 
-/* Fullscreen mode background */
+.project-gallery .image-gallery-image {
+  border-radius: 1.75rem;
+}
+
+/* Prev / next: glass circles, revealed on hover on pointer devices */
+.gallery-nav,
+.gallery-fullscreen {
+  position: absolute;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  color: #5C1028;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 10px 24px -10px rgba(92, 16, 40, 0.45);
+  cursor: pointer;
+  transition: opacity 0.3s ease, transform 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+.gallery-nav {
+  top: 50%;
+  width: 2.75rem;
+  height: 2.75rem;
+  transform: translateY(-50%);
+}
+
+.gallery-nav-left { left: 1.25rem; }
+.gallery-nav-right { right: 1.25rem; }
+
+.gallery-fullscreen {
+  right: 1.25rem;
+  bottom: 1.25rem;
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.gallery-nav:hover,
+.gallery-fullscreen:hover {
+  background: #5C1028;
+  color: #FCE6EE;
+}
+
+.gallery-nav:disabled {
+  opacity: 0.35 !important;
+  cursor: default;
+}
+
+.gallery-nav:focus-visible,
+.gallery-fullscreen:focus-visible {
+  outline: 2px solid #8C1D40;
+  outline-offset: 2px;
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-gallery .gallery-nav,
+  .project-gallery .gallery-fullscreen {
+    opacity: 0;
+  }
+  .project-gallery:hover .gallery-nav,
+  .project-gallery:hover .gallery-fullscreen,
+  .project-gallery .gallery-nav:focus-visible,
+  .project-gallery .gallery-fullscreen:focus-visible {
+    opacity: 1;
+  }
+  .project-gallery:hover .gallery-nav-left { transform: translateY(-50%) translateX(2px); }
+  .project-gallery:hover .gallery-nav-right { transform: translateY(-50%) translateX(-2px); }
+}
+
+/* Slide counter pill */
+.project-gallery .image-gallery-index {
+  top: 1.25rem;
+  right: 1.25rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: #FCE6EE;
+  background: rgba(92, 16, 40, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Thumbnails: rounded tiles, dimmed until active */
+.project-gallery .image-gallery-thumbnails {
+  padding: 1rem 0 0.25rem;
+}
+
+.project-gallery .image-gallery-thumbnail {
+  border: 0;
+  border-radius: 0.9rem;
+  overflow: hidden;
+  opacity: 0.5;
+  outline: 2px solid transparent;
+  outline-offset: 3px;
+  transition: opacity 0.3s ease, outline-color 0.3s ease, transform 0.3s ease;
+}
+
+.project-gallery .image-gallery-thumbnail + .image-gallery-thumbnail {
+  margin-left: 0.75rem;
+}
+
+.project-gallery .image-gallery-thumbnail:hover {
+  opacity: 0.85;
+  transform: translateY(-2px);
+}
+
+.project-gallery .image-gallery-thumbnail.active,
+.project-gallery .image-gallery-thumbnail:focus-visible {
+  opacity: 1;
+  border: 0;
+  outline-color: #8C1D40;
+}
+
+.project-gallery .image-gallery-thumbnail .image-gallery-thumbnail-image {
+  border-radius: 0.9rem;
+}
+
+/* Fullscreen */
 .image-gallery-fullscreen-view {
-  background-color: rgba(5, 5, 10, 0.95) !important;
+  background-color: rgba(58, 8, 24, 0.96) !important;
   backdrop-filter: blur(10px);
 }
 
-/* Round main gallery images and fix transform glitch during slide */
-.image-gallery-slide-wrapper {
-  border-radius: 1.5rem;
-  overflow: hidden;
-  /* Hardware acceleration fixes the disappearing corner bug during animations */
-  -webkit-transform: translateZ(0);
-  transform: translateZ(0);
+.image-gallery-fullscreen-view .image-gallery-slide-wrapper {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
 }
 
-.image-gallery-image {
-  border-radius: 1.5rem;
+@media (prefers-reduced-motion: reduce) {
+  .gallery-nav,
+  .gallery-fullscreen,
+  .project-gallery .image-gallery-thumbnail {
+    transition: none;
+  }
 }

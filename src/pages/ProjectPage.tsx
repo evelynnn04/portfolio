@@ -1,115 +1,177 @@
+import { useRef } from "react";
 import { useParams, Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { ArrowLeft, Globe } from "lucide-react";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
+import { ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight, Globe, Maximize2, Minimize2 } from "lucide-react";
 import { GithubOriginal } from 'devicons-react';
 import ImageGallery from "react-image-gallery";
 import "react-image-gallery/styles/image-gallery.css";
 import { projects } from "../data/projects";
 import { getTechIcon } from "../utils/techIcons";
 
+function SubHeading({ children }: { children: string }) {
+  return <h2 className="display-title text-3xl md:text-4xl text-heading">{children}</h2>;
+}
+
 export function ProjectPage() {
   const { id } = useParams<{ id: string }>();
   const project = projects.find(p => p.id === id);
+  const container = useRef<HTMLDivElement>(null);
+
+  useGSAP(() => {
+    if (!container.current) return;
+    gsap.fromTo(container.current,
+      { opacity: 0, y: 20 },
+      { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }
+    );
+  }, { scope: container, dependencies: [id] });
 
   if (!project) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[50vh] space-y-6">
-        <h2 className="text-3xl font-bold">Project Not Found</h2>
-        <Link to="/" className="text-accent-primary hover:text-white transition-all duration-300 flex items-center gap-2 group">
-          <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform duration-300" /> Back to Home
+      <div className="panel-pink flex flex-col items-center justify-center min-h-[50vh] gap-8 p-10 text-center">
+        <h2 className="display-title text-5xl text-heading">Project <em>not found.</em></h2>
+        <Link to="/" className="btn-pill">
+          Back to Home
+          <span className="btn-circle"><ArrowLeft size={16} /></span>
         </Link>
       </div>
     );
   }
 
+  const hasFeatures = (project.coreFeatures?.length ?? 0) > 0;
+  const hasContributions = (project.contributions?.length ?? 0) > 0;
+
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-      className="flex flex-col space-y-12 relative z-10 w-full pb-20"
-    >
-      <Link to="/" className="text-text-secondary hover:text-accent-primary transition-colors duration-300 flex items-center gap-2 w-fit group">
-        <ArrowLeft size={20} className="group-hover:-translate-x-1 transition-transform duration-300" />
-        <span>Back to Home</span>
-      </Link>
+    <div ref={container} className="flex flex-col gap-6 md:gap-8 w-full">
+      {/* Header panel */}
+      <section className="panel-pink p-8 md:p-14 flex flex-col gap-10">
+        <Link to="/#projects" className="flex items-center gap-3 text-[10px] font-semibold tracking-[0.3em] uppercase text-text-secondary hover:text-heading transition-colors w-fit group">
+          <span className="btn-circle-outline !w-8 !h-8">
+            <ArrowLeft size={14} className="group-hover:-translate-x-0.5 transition-transform" />
+          </span>
+          Back to Projects
+        </Link>
 
-      {/* Project Title and Period */}
-      <div className="space-y-2">
-        <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-gradient-neon">{project.name}</h1>
-        <p className="text-accent-secondary font-medium tracking-wide">{project.duration}</p>
-      </div>
-
-      {/* Gallery Slider at the Top */}
-      <div className="w-full -mx-6 px-6 md:mx-0 md:px-0">
-        <ImageGallery 
-          items={project.photos.map(photo => ({ original: photo, thumbnail: photo }))} 
-          showPlayButton={false}
-          showBullets={true}
-          autoPlay={true}
-          slideInterval={5000}
-        />
-      </div>
-
-      {/* Project Description */}
-      <div className="space-y-6 w-full">
-        <p className="text-text-secondary leading-relaxed text-lg md:text-xl text-justify">{project.description}</p>
-      </div>
-
-      {/* Core Functionality */}
-      {project.coreFeatures && project.coreFeatures.length > 0 && (
-        <div className="space-y-6 pt-4 w-full">
-          <h2 className="text-2xl font-semibold text-white">Core Features</h2>
-          <ul className="list-disc list-inside text-text-secondary leading-relaxed text-lg md:text-xl space-y-2">
-            {project.coreFeatures.map((feature, idx) => (
-              <li key={idx} className="marker:text-accent-primary">{feature}</li>
-            ))}
-          </ul>
+        <div className="flex flex-col gap-5">
+          <div className="eyebrow text-text-secondary">
+            <span>{project.category}</span>
+            <span className="eyebrow-line" />
+            <span>{project.duration}</span>
+          </div>
+          <h1 className="display-title text-5xl md:text-7xl text-heading max-w-4xl">{project.name}</h1>
         </div>
+
+        {project.photos && project.photos.length > 0 && (
+          <div className="w-full">
+            <ImageGallery
+              items={project.photos.map(photo => ({ original: photo, thumbnail: photo }))}
+              additionalClass="project-gallery"
+              showPlayButton={false}
+              showBullets={false}
+              showIndex={true}
+              indexSeparator=" / "
+              autoPlay={true}
+              slideInterval={5000}
+              renderLeftNav={(onClick, disabled) => (
+                <button type="button" className="gallery-nav gallery-nav-left" onClick={onClick} disabled={disabled} aria-label="Previous image">
+                  <ChevronLeft size={20} />
+                </button>
+              )}
+              renderRightNav={(onClick, disabled) => (
+                <button type="button" className="gallery-nav gallery-nav-right" onClick={onClick} disabled={disabled} aria-label="Next image">
+                  <ChevronRight size={20} />
+                </button>
+              )}
+              renderFullscreenButton={(onClick, isFullscreen) => (
+                <button type="button" className="gallery-fullscreen" onClick={onClick} aria-label={isFullscreen ? "Exit fullscreen" : "View fullscreen"}>
+                  {isFullscreen ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
+                </button>
+              )}
+            />
+          </div>
+        )}
+
+        <p className="text-heading/80 leading-relaxed text-base md:text-lg text-justify hyphens-auto">{project.description}</p>
+      </section>
+
+      {/* Details panel: features and contribution */}
+      {(hasFeatures || hasContributions) && (
+        <section className="panel-pink p-8 md:p-14">
+          <div className={`grid grid-cols-1 gap-12 lg:gap-16 ${hasFeatures && hasContributions ? "lg:grid-cols-2" : ""}`}>
+            {hasFeatures && (
+              <div className="flex flex-col gap-8">
+                <SubHeading>Core Features</SubHeading>
+                <ul className="flex flex-col gap-3 text-text-secondary text-sm md:text-base leading-relaxed">
+                  {project.coreFeatures?.map((feature, idx) => (
+                    <li key={idx} className="flex gap-4">
+                      <span className="font-serif italic text-rose-deep/70 shrink-0 w-6">{String(idx + 1).padStart(2, "0")}</span>
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {hasContributions && (
+              <div className="flex flex-col gap-8">
+                <SubHeading>My Contribution</SubHeading>
+                <ul className="flex flex-col gap-3 text-text-secondary text-sm md:text-base leading-relaxed">
+                  {project.contributions?.map((item, idx) => (
+                    <li key={idx} className="flex gap-4">
+                      <span className="mt-[8px] md:mt-[10px] w-1.5 h-1.5 rounded-full bg-rose-deep/70 shrink-0" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </section>
       )}
 
-      {/* Tech Stack Icons */}
-      <div className="space-y-6 pt-4">
-        <h2 className="text-2xl font-semibold text-white">Tech Stack</h2>
-        <div className="flex flex-wrap gap-6 md:gap-8 items-center">
-          {project.techStack.map(tech => (
-            <div key={tech} className="flex flex-col items-center gap-3 text-text-secondary hover:text-white transition-all hover:-translate-y-1 group" title={tech}>
-              {getTechIcon(tech)}
-              <span className="text-sm font-medium tracking-wide">{tech}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Links */}
-      {project.links && project.links.length > 0 && (
-        <div className="space-y-6 pt-4">
-          <h2 className="text-2xl font-semibold text-white">Links</h2>
-          <div className="flex flex-wrap gap-4">
-            {project.links.map(link => {
-              const isGithub = link.title.toLowerCase().includes('github');
-              
-              return (
-                <a
-                  key={link.title}
-                  href={link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="relative flex items-center justify-center text-text-secondary hover:text-white transition-all duration-300 hover:-translate-y-1 group"
-                >
-                  {isGithub ? (
-                    <div className="group-hover:scale-110 group-hover:drop-shadow-[0_0_15px_rgba(0,210,255,0.4)] transition-all duration-300">
-                      <GithubOriginal size="36" className="drop-shadow-[0_0_8px_rgba(255,255,255,0.1)] bg-white rounded-full" />
-                    </div>
-                  ) : (
-                    <Globe size={36} className="group-hover:scale-110 group-hover:drop-shadow-[0_0_15px_rgba(0,210,255,0.4)] transition-all duration-300" />
-                  )}
-                </a>
-              );
-            })}
+      {/* Tech stack and links panel */}
+      <section className="panel-pink p-8 md:p-14 flex flex-col items-center text-center gap-14">
+        <div className="flex flex-col items-center gap-8 w-full">
+          <SubHeading>Tech Stack</SubHeading>
+          <div className="flex flex-wrap justify-center gap-3 max-w-4xl">
+            {project.techStack.map(tech => (
+              <div key={tech} className="glass-card rounded-2xl w-24 sm:w-28 aspect-square flex flex-col items-center justify-center gap-2.5 p-2 text-text-secondary hover:text-heading hover:-translate-y-1 group" title={tech}>
+                {getTechIcon(tech)}
+                <span className="text-[9px] font-semibold tracking-[0.12em] uppercase text-center leading-tight line-clamp-2">{tech}</span>
+              </div>
+            ))}
           </div>
         </div>
-      )}
-    </motion.div>
+
+        {project.links && project.links.length > 0 && (
+          <div className="flex flex-col items-center gap-8">
+            <SubHeading>Links</SubHeading>
+            <div className="flex flex-wrap justify-center gap-4">
+              {project.links.map(link => {
+                const isGithub = link.title.toLowerCase().includes("github");
+
+                return (
+                  <a
+                    key={link.title}
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-pill"
+                  >
+                    {isGithub ? (
+                      <GithubOriginal size="18" className="bg-white rounded-full" />
+                    ) : (
+                      <Globe size={16} />
+                    )}
+                    {link.title}
+                    <span className="btn-circle"><ArrowUpRight size={16} /></span>
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+        )}
+      </section>
+    </div>
   );
 }

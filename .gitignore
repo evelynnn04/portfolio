@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local tooling and personal working files kept next to the repo, not part of the site
+.claude/
+/*.pdf
+/github-repos.*
+~$*

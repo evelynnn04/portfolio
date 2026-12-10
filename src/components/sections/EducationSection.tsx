@@ -4,6 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { education } from "../../data/education";
 import { SectionHeader } from "../ui/SectionHeader";
+import { revealOnScroll } from "../../utils/scrollReveal";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -11,13 +12,7 @@ export function EducationSection() {
   const container = useRef<HTMLElement>(null);
 
   useGSAP(() => {
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: container.current,
-        start: "top 85%",
-        toggleActions: "play none none reverse"
-      }
-    });
+    const tl = revealOnScroll(container.current);
 
     tl.fromTo(".edu-title",
       { opacity: 0, y: 30 },

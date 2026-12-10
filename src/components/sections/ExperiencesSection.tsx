@@ -21,6 +21,7 @@ const sortedExperiences = [...experiences].sort((a, b) => {
 });
 import { SectionHeader } from "../ui/SectionHeader";
 import { CollapsibleCard } from "../ui/CollapsibleCard";
+import { revealOnScroll } from "../../utils/scrollReveal";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -28,13 +29,7 @@ export function ExperiencesSection() {
   const container = useRef<HTMLElement>(null);
 
   useGSAP(() => {
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: container.current,
-        start: "top 85%",
-        toggleActions: "play none none reverse"
-      }
-    });
+    const tl = revealOnScroll(container.current);
 
     tl.fromTo(".exp-title",
       { opacity: 0, y: 30 },

@@ -3,13 +3,13 @@ import { useParams, Link } from "react-router-dom";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight, Globe, Maximize2, Minimize2 } from "lucide-react";
-import { GithubOriginal } from 'devicons-react';
+import GithubOriginal from "devicons-react/icons/GithubOriginal";
 import ImageGallery from "react-image-gallery";
 import "react-image-gallery/styles/image-gallery.css";
 import { projects } from "../data/projects";
 import { getTechIcon } from "../utils/techIcons";
 import { projectThemeVars } from "../utils/projectTheme";
-import { asset } from "../utils/asset";
+import { asset, thumb } from "../utils/asset";
 import { absoluteAsset, summarize, usePageMeta } from "../utils/pageMeta";
 
 function SubHeading({ children }: { children: string }) {
@@ -84,7 +84,8 @@ export function ProjectPage() {
         {project.photos && project.photos.length > 0 && (
           <div className="w-full">
             <ImageGallery
-              items={project.photos.map(photo => ({ original: asset(photo), thumbnail: asset(photo) }))}
+              items={project.photos.map(photo => ({ original: asset(photo), thumbnail: asset(thumb(photo)) }))}
+              lazyLoad
               additionalClass="project-gallery"
               showPlayButton={false}
               showBullets={false}
@@ -155,7 +156,7 @@ export function ProjectPage() {
           <SubHeading>Tech Stack</SubHeading>
           <div className="flex flex-wrap justify-center gap-3 max-w-4xl">
             {project.techStack.map(tech => (
-              <div key={tech} className="glass-card rounded-2xl w-24 sm:w-28 aspect-square flex flex-col items-center justify-center gap-2.5 p-2 text-text-secondary hover:text-heading hover:-translate-y-1 group" title={tech}>
+              <div key={tech} className="glass-card rounded-2xl w-24 sm:w-28 aspect-square flex flex-col items-center justify-center gap-2.5 p-2 text-text-secondary hover:text-heading hover:-translate-y-1 group" data-tooltip={tech}>
                 {getTechIcon(tech)}
                 <span className="text-[9px] font-semibold tracking-[0.12em] uppercase text-center leading-tight line-clamp-2">{tech}</span>
               </div>

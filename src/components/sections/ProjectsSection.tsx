@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -7,7 +7,9 @@ import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { projects, type Project } from "../../data/projects";
 import { SectionHeader } from "../ui/SectionHeader";
-import { asset } from "../../utils/asset";
+import { asset, thumb } from "../../utils/asset";
+import { revealOnScroll } from "../../utils/scrollReveal";
+import { rememberOpenedProject, savedVisibleCount, saveVisibleCount } from "../../utils/projectListMemory";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -22,13 +24,19 @@ const EASE_OUT = "ease-[cubic-bezier(0.22,1,0.36,1)]";
 
 function ProjectCard({ project }: { project: Project }) {
   return (
-    <Link to={`/project/${project.id}/`} className="block group h-full">
+    <Link
+      to={`/project/${project.id}/`}
+      onClick={() => rememberOpenedProject(project.id)}
+      className="block group h-full"
+    >
       <div className="project-card glass-card rounded-3xl p-3 flex flex-col h-full group-hover:-translate-y-1.5">
         {project.logo ? (
           <div className="h-44 flex items-center justify-center">
             <img
-              src={asset(project.logo)}
+              src={asset(thumb(project.logo))}
               alt={`${project.name} logo`}
+              loading="lazy"
+              decoding="async"
               className="max-h-28 max-w-[60%] object-contain transition-transform duration-700 group-hover:scale-105"
             />
           </div>
@@ -36,7 +44,9 @@ function ProjectCard({ project }: { project: Project }) {
         <div className="h-44 rounded-[1.25rem] overflow-hidden relative bg-gradient-to-br from-mauve/20 to-rose/10">
           {project.photos && project.photos.length > 0 ? (
             <img
-              src={asset(project.photos[0])}
+              src={asset(thumb(project.photos[0]))}
+              loading="lazy"
+              decoding="async"
               alt={project.name}
               className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
             />
@@ -73,7 +83,10 @@ function ProjectCard({ project }: { project: Project }) {
 export function ProjectsSection() {
   const container = useRef<HTMLElement>(null);
   const gridWrap = useRef<HTMLDivElement>(null);
-  const [visibleCount, setVisibleCount] = useState(INITIAL_COUNT);
+  // Start as expanded as the list was before opening a project, so coming back keeps your place.
+  const [visibleCount, setVisibleCount] = useState(() =>
+    Math.min(projects.length, Math.max(INITIAL_COUNT, savedVisibleCount() ?? INITIAL_COUNT))
+  );
   // Set by showMore just before the next render, so the layout effect can animate from the old height.
   const expandFrom = useRef<{ height: number; count: number } | null>(null);
   const animating = useRef(false);
@@ -81,6 +94,8 @@ export function ProjectsSection() {
   const total = projects.length;
   const remaining = total - visibleCount;
   const isExpanded = visibleCount > INITIAL_COUNT;
+
+  useEffect(() => saveVisibleCount(visibleCount), [visibleCount]);
 
   const motionScale = () => (window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1);
 
@@ -156,13 +171,7 @@ export function ProjectsSection() {
   };
 
   useGSAP(() => {
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: container.current,
-        start: "top 85%",
-        toggleActions: "play none none reverse"
-      }
-    });
+    const tl = revealOnScroll(container.current);
 
     tl.fromTo(".projects-title",
       { opacity: 0, y: 30 },
@@ -188,7 +197,7 @@ export function ProjectsSection() {
       <div ref={gridWrap} id="project-grid" className="relative w-full">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 auto-rows-fr gap-5 w-full">
           {projects.slice(0, visibleCount).map((project) => (
-            <div key={project.id} className="project-item h-full">
+            <div key={project.id} className="project-item h-full" data-project-id={project.id}>
               <ProjectCard project={project} />
             </div>
           ))}

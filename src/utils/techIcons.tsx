@@ -1,6 +1,59 @@
 import { Database, Layout, Globe, Code2 } from "lucide-react";
 import { asset } from "./asset";
-import { ReactOriginal, TypescriptOriginal, NodejsOriginal, DockerOriginal, GitOriginal, VuejsOriginal, TailwindcssOriginal, Css3Original, ExpressOriginal, NextjsOriginal, MongodbOriginal, SqliteOriginal, LinuxOriginal, PythonOriginal, KubernetesOriginal, GithubOriginal, FastapiOriginal, PrometheusOriginal, GrafanaOriginal, ApachekafkaOriginal, ScikitlearnOriginal, JavaOriginal, GoOriginal, RubyOriginal, JavascriptOriginal, Html5Original, JupyterOriginal, NumpyOriginal, TensorflowOriginal, PandasOriginal, PostgresqlOriginal, CplusplusOriginal, MatplotlibOriginal, PhpOriginal, PytorchOriginal, OpencvOriginal, AzureOriginal, PrismaOriginal, NginxOriginal, GooglecloudOriginal, ThreejsOriginal, RailwayOriginal, DuckdbOriginal, FlutterOriginal, DartOriginal, Neo4jOriginal, GithubactionsOriginal, COriginal, CsharpOriginal, DotNetOriginal, ChromeOriginal, FlaskOriginal, GradleOriginal, OpenglOriginal, PrologOriginal } from 'devicons-react';
+import ReactOriginal from "devicons-react/icons/ReactOriginal";
+import TypescriptOriginal from "devicons-react/icons/TypescriptOriginal";
+import NodejsOriginal from "devicons-react/icons/NodejsOriginal";
+import DockerOriginal from "devicons-react/icons/DockerOriginal";
+import GitOriginal from "devicons-react/icons/GitOriginal";
+import VuejsOriginal from "devicons-react/icons/VuejsOriginal";
+import TailwindcssOriginal from "devicons-react/icons/TailwindcssOriginal";
+import Css3Original from "devicons-react/icons/Css3Original";
+import ExpressOriginal from "devicons-react/icons/ExpressOriginal";
+import NextjsOriginal from "devicons-react/icons/NextjsOriginal";
+import MongodbOriginal from "devicons-react/icons/MongodbOriginal";
+import SqliteOriginal from "devicons-react/icons/SqliteOriginal";
+import PythonOriginal from "devicons-react/icons/PythonOriginal";
+import KubernetesOriginal from "devicons-react/icons/KubernetesOriginal";
+import GithubOriginal from "devicons-react/icons/GithubOriginal";
+import FastapiOriginal from "devicons-react/icons/FastapiOriginal";
+import PrometheusOriginal from "devicons-react/icons/PrometheusOriginal";
+import GrafanaOriginal from "devicons-react/icons/GrafanaOriginal";
+import ApachekafkaOriginal from "devicons-react/icons/ApachekafkaOriginal";
+import ScikitlearnOriginal from "devicons-react/icons/ScikitlearnOriginal";
+import JavaOriginal from "devicons-react/icons/JavaOriginal";
+import GoOriginal from "devicons-react/icons/GoOriginal";
+import RubyOriginal from "devicons-react/icons/RubyOriginal";
+import JavascriptOriginal from "devicons-react/icons/JavascriptOriginal";
+import Html5Original from "devicons-react/icons/Html5Original";
+import JupyterOriginal from "devicons-react/icons/JupyterOriginal";
+import NumpyOriginal from "devicons-react/icons/NumpyOriginal";
+import TensorflowOriginal from "devicons-react/icons/TensorflowOriginal";
+import PandasOriginal from "devicons-react/icons/PandasOriginal";
+import PostgresqlOriginal from "devicons-react/icons/PostgresqlOriginal";
+import CplusplusOriginal from "devicons-react/icons/CplusplusOriginal";
+import MatplotlibOriginal from "devicons-react/icons/MatplotlibOriginal";
+import PhpOriginal from "devicons-react/icons/PhpOriginal";
+import PytorchOriginal from "devicons-react/icons/PytorchOriginal";
+import OpencvOriginal from "devicons-react/icons/OpencvOriginal";
+import AzureOriginal from "devicons-react/icons/AzureOriginal";
+import PrismaOriginal from "devicons-react/icons/PrismaOriginal";
+import NginxOriginal from "devicons-react/icons/NginxOriginal";
+import GooglecloudOriginal from "devicons-react/icons/GooglecloudOriginal";
+import ThreejsOriginal from "devicons-react/icons/ThreejsOriginal";
+import RailwayOriginal from "devicons-react/icons/RailwayOriginal";
+import DuckdbOriginal from "devicons-react/icons/DuckdbOriginal";
+import FlutterOriginal from "devicons-react/icons/FlutterOriginal";
+import DartOriginal from "devicons-react/icons/DartOriginal";
+import Neo4jOriginal from "devicons-react/icons/Neo4jOriginal";
+import GithubactionsOriginal from "devicons-react/icons/GithubactionsOriginal";
+import COriginal from "devicons-react/icons/COriginal";
+import CsharpOriginal from "devicons-react/icons/CsharpOriginal";
+import DotNetOriginal from "devicons-react/icons/DotNetOriginal";
+import ChromeOriginal from "devicons-react/icons/ChromeOriginal";
+import FlaskOriginal from "devicons-react/icons/FlaskOriginal";
+import GradleOriginal from "devicons-react/icons/GradleOriginal";
+import OpenglOriginal from "devicons-react/icons/OpenglOriginal";
+import PrologOriginal from "devicons-react/icons/PrologOriginal";
 
 /**
  * Logos saved in public/icons for tools devicons does not cover.
@@ -44,9 +97,9 @@ export const getTechIcon = (tech: string) => {
   const defaultClasses = "group-hover:scale-110 group-hover:drop-shadow-[0_0_15px_rgba(244,183,203,0.35)] transition-all duration-300";
 
   const local = LOCAL_ICONS.find((icon) => t.includes(icon.match));
-  if (local) return <img src={asset(local.src)} alt={local.alt} className={local.wide ? WIDE_ICON_CLASS : LOCAL_ICON_CLASS} />;
+  if (local) return <img loading="lazy" decoding="async" src={asset(local.src)} alt={local.alt} className={local.wide ? WIDE_ICON_CLASS : LOCAL_ICON_CLASS} />;
 
-  if (t === 'mpi') return <img src={asset("/icons/open-mpi.png")} alt="Open MPI" className={LOCAL_ICON_CLASS} />;
+  if (t === 'mpi') return <img loading="lazy" decoding="async" src={asset("/icons/open-mpi.png")} alt="Open MPI" className={LOCAL_ICON_CLASS} />;
   if (t === 'c') return <COriginal size="40" className={iconClasses} />;
   if (t === 'c#') return <CsharpOriginal size="40" className={iconClasses} />;
   if (t === '.net') return <DotNetOriginal size="40" className={iconClasses} />;
@@ -77,7 +130,8 @@ export const getTechIcon = (tech: string) => {
   if (t.includes('docker')) return <DockerOriginal size="40" className={iconClasses} />;
   if (t.includes('git')) return <GitOriginal size="40" className={iconClasses} />;
   if (t.includes('kubernetes') || t.includes('k3s')) return <KubernetesOriginal size="40" className={iconClasses} />;
-  if (t.includes('linux')) return <LinuxOriginal size="40" className={iconClasses} />;
+  // Pre-rendered: the devicons Tux is 216 KB of SVG paths, more than all other icons together.
+  if (t.includes('linux')) return <img loading="lazy" decoding="async" src={asset("/icons/linux.png")} alt="Linux" className={`${iconClasses} object-contain`} />;
   if (t.includes('python')) return <PythonOriginal size="40" className={iconClasses} />;
   if (t.includes('sqlite')) return <SqliteOriginal size="40" className={iconClasses} />;
   if (t.includes('vue')) return <VuejsOriginal size="40" className={iconClasses} />;

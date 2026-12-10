@@ -5,6 +5,7 @@ import { useGSAP } from "@gsap/react";
 import { ArrowUpRight } from "lucide-react";
 import { publications, MY_NAME } from "../../data/publications";
 import { SectionHeader } from "../ui/SectionHeader";
+import { revealOnScroll } from "../../utils/scrollReveal";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -12,13 +13,7 @@ export function PublicationsSection() {
   const container = useRef<HTMLElement>(null);
 
   useGSAP(() => {
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: container.current,
-        start: "top 85%",
-        toggleActions: "play none none reverse"
-      }
-    });
+    const tl = revealOnScroll(container.current);
 
     tl.fromTo(".publications-title",
       { opacity: 0, y: 30 },

@@ -5,6 +5,7 @@ import { useGSAP } from "@gsap/react";
 import { projects } from "../../data/projects";
 import { getTechIcon } from "../../utils/techIcons";
 import { SectionHeader } from "../ui/SectionHeader";
+import { revealOnScroll } from "../../utils/scrollReveal";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -49,13 +50,7 @@ export function TechStackSection() {
   );
 
   useGSAP(() => {
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: container.current,
-        start: "top 85%",
-        toggleActions: "play none none reverse"
-      }
-    });
+    const tl = revealOnScroll(container.current);
 
     tl.fromTo(".tech-title",
       { opacity: 0, y: 30 },
@@ -68,7 +63,7 @@ export function TechStackSection() {
     )
     .fromTo(".tech-icon",
       { opacity: 0, y: 16 },
-      { opacity: 1, y: 0, duration: 0.5, ease: "power2.out", stagger: 0.03 },
+      { opacity: 1, y: 0, duration: 0.5, ease: "power2.out", stagger: { amount: 0.7 } },
       "-=0.3"
     );
   }, { scope: container });
@@ -97,7 +92,7 @@ export function TechStackSection() {
                 <div
                   key={tech}
                   className="tech-icon glass-card rounded-2xl w-[5.5rem] aspect-square flex flex-col items-center justify-center gap-2.5 p-2 text-text-secondary hover:text-heading hover:-translate-y-1 group"
-                  title={tech}
+                  data-tooltip={tech}
                 >
                   {getTechIcon(tech)}
                   <span className="text-[9px] font-semibold tracking-[0.12em] uppercase text-center leading-tight line-clamp-2">

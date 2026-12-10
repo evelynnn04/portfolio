@@ -4,26 +4,21 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { MessagesSquare, ScanEye, LayoutTemplate } from "lucide-react";
 import { SectionHeader } from "../ui/SectionHeader";
+import { revealOnScroll } from "../../utils/scrollReveal";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const passions = [
   { title: "Natural Language Processing", icon: MessagesSquare },
   { title: "Computer Vision", icon: ScanEye },
-  { title: "Fullstack & UI Engineering", icon: LayoutTemplate },
+  { title: "Fullstack and UI/UX", icon: LayoutTemplate },
 ];
 
 export function PassionsSection() {
   const container = useRef<HTMLElement>(null);
 
   useGSAP(() => {
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: container.current,
-        start: "top 85%",
-        toggleActions: "play none none reverse"
-      }
-    });
+    const tl = revealOnScroll(container.current);
 
     tl.fromTo(".passions-title",
       { opacity: 0, y: 30 },
@@ -56,9 +51,7 @@ export function PassionsSection() {
             className="passion-card glass-card-burgundy rounded-3xl p-6 flex flex-col gap-6 min-h-[180px] hover:-translate-y-1"
           >
             <div className="flex items-center">
-              <span className="w-12 h-12 rounded-2xl bg-rose text-burgundy flex items-center justify-center">
-                <Icon size={22} strokeWidth={1.5} />
-              </span>
+              <Icon size={44} strokeWidth={1.25} className="text-[var(--btn-circle-light)]" aria-hidden="true" />
             </div>
             <h3 className="mt-auto text-[11px] font-bold tracking-[0.18em] uppercase text-heading leading-relaxed">{title}</h3>
           </div>

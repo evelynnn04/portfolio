@@ -22,7 +22,7 @@ const EASE_OUT = "ease-[cubic-bezier(0.22,1,0.36,1)]";
 
 function ProjectCard({ project }: { project: Project }) {
   return (
-    <Link to={`/project/${project.id}`} className="block group h-full">
+    <Link to={`/project/${project.id}/`} className="block group h-full">
       <div className="project-card glass-card rounded-3xl p-3 flex flex-col h-full group-hover:-translate-y-1.5">
         {project.logo ? (
           <div className="h-44 flex items-center justify-center">

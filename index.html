@@ -2,15 +2,69 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Search: project pages get their own copy of these tags at build time (scripts/prerender-routes.mjs) -->
+    <title>Evelyn Yosiana | AI Engineer &amp; Full-Stack Developer</title>
+    <meta name="description" content="Evelyn Yosiana is an AI engineer and full-stack developer studying for a Master's in Informatics Engineering at Bandung Institute of Technology. Projects in NLP, computer vision and web apps, plus experience, publications and awards." />
+    <meta name="author" content="Evelyn Yosiana" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://evelynnn04.github.io/portfolio/" />
+
+    <!-- Link previews (LinkedIn, WhatsApp, Slack, X, ...) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Evelyn Yosiana" />
+    <meta property="og:title" content="Evelyn Yosiana | AI Engineer &amp; Full-Stack Developer" />
+    <meta property="og:description" content="Projects in NLP, computer vision and full-stack web apps, plus experience, publications and awards." />
+    <meta property="og:url" content="https://evelynnn04.github.io/portfolio/" />
+    <meta property="og:image" content="https://evelynnn04.github.io/portfolio/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Evelyn Yosiana, AI Engineer and Full-Stack Developer" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Evelyn Yosiana | AI Engineer &amp; Full-Stack Developer" />
+    <meta name="twitter:description" content="Projects in NLP, computer vision and full-stack web apps, plus experience, publications and awards." />
+    <meta name="twitter:image" content="https://evelynnn04.github.io/portfolio/og-image.jpg" />
+
+    <!-- Icons -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#3E0A1B" />
+
+    <!-- Structured data: who this site is about -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Evelyn Yosiana",
+        "alternateName": "Eve",
+        "url": "https://evelynnn04.github.io/portfolio/",
+        "image": "https://evelynnn04.github.io/portfolio/og-image.jpg",
+        "jobTitle": "AI Engineer & Full-Stack Developer",
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Bandung Institute of Technology"
+        },
+        "knowsAbout": ["Natural Language Processing", "Computer Vision", "Machine Learning", "Full-Stack Web Development"],
+        "sameAs": [
+          "https://www.linkedin.com/in/evelynyosiana",
+          "https://github.com/evelynnn04"
+        ]
+      }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-    <title>porto-v2</title>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <p>Evelyn Yosiana: AI engineer and full-stack developer. This portfolio needs JavaScript to show projects, experience, publications and awards.</p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

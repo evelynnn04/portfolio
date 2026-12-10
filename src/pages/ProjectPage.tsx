@@ -10,6 +10,7 @@ import { projects } from "../data/projects";
 import { getTechIcon } from "../utils/techIcons";
 import { projectThemeVars } from "../utils/projectTheme";
 import { asset } from "../utils/asset";
+import { absoluteAsset, summarize, usePageMeta } from "../utils/pageMeta";
 
 function SubHeading({ children }: { children: string }) {
   return <h2 className="display-title text-3xl md:text-4xl text-heading">{children}</h2>;
@@ -18,6 +19,14 @@ function SubHeading({ children }: { children: string }) {
 export function ProjectPage() {
   const { id } = useParams<{ id: string }>();
   const project = projects.find(p => p.id === id);
+  const previewImage = project?.photos?.[0] ?? project?.logo;
+
+  usePageMeta(project ? {
+    title: `${project.name} | Evelyn Yosiana`,
+    description: summarize(project.description),
+    path: `project/${project.id}/`,
+    image: previewImage ? absoluteAsset(previewImage) : undefined,
+  } : { title: "Project not found | Evelyn Yosiana" });
   const container = useRef<HTMLDivElement>(null);
 
   // Re-color the whole site with a palette taken from this project's image while the page is open.

@@ -256,6 +256,78 @@ body {
   color: var(--btn-dark-2);
 }
 
+/* ---------- Shimmer (kept subtle) ---------- */
+/* Hero name: a soft highlight glides across the text every few seconds. */
+.shimmer-text {
+  background: linear-gradient(
+    105deg,
+    var(--color-rose-deep) 0%,
+    var(--color-rose-deep) 42%,
+    color-mix(in srgb, var(--color-rose-deep) 35%, white) 50%,
+    var(--color-rose-deep) 58%,
+    var(--color-rose-deep) 100%
+  );
+  background-size: 250% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  /* Room for the italic overhang, which background-clip would otherwise cut off. */
+  padding-right: 0.08em;
+  animation: shimmer-text 11s ease-in-out 1.5s infinite;
+}
+
+@keyframes shimmer-text {
+  0% { background-position: 100% 0; }
+  40%, 100% { background-position: 0% 0; }
+}
+
+/* Buttons and project cards: a faint diagonal glint sweeps across on hover. */
+.btn-pill,
+.project-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-pill::after,
+.project-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.38) 48%,
+    rgba(255, 255, 255, 0.12) 54%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+}
+
+.project-card::after {
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 65%
+  );
+}
+
+.btn-pill:hover::after,
+.group:hover .project-card::after {
+  transform: translateX(120%);
+  transition: transform 1.8s cubic-bezier(0.25, 0.8, 0.35, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer-text { animation: none; background-position: 100% 0; }
+  .btn-pill::after,
+  .project-card::after { display: none; }
+}
+
 /* ---------- Animations ---------- */
 @keyframes float {
   0% { transform: translateY(0px); }

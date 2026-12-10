@@ -34,7 +34,7 @@ export function HeroSection() {
         <h1 className="hero-text display-title text-6xl md:text-8xl text-heading">
           Hello,
           <br />
-          <em>this is Eve.</em>
+          <em className="shimmer-text">this is Eve.</em>
         </h1>
 
         <p className="hero-text max-w-md text-sm md:text-base leading-relaxed text-heading/75">
@@ -55,7 +55,7 @@ export function HeroSection() {
       <div className="hero-image-container relative md:absolute md:left-0 md:bottom-0 md:w-[48%] h-[420px] md:h-full flex items-end justify-center md:justify-start md:pl-6">
         <img
           src={asset("/photo/photo-1.png")}
-          alt="Eve"
+          alt="Evelyn Yosiana"
           className="relative z-0 h-full max-h-[640px] w-auto object-contain object-bottom [mask-image:linear-gradient(to_bottom,#000_80%,transparent_100%)]"
         />
       </div>
